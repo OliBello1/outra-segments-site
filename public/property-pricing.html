@@ -41,15 +41,11 @@ body{
 .slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #4D61F4;cursor:pointer;}
 .ticks{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.4);margin-top:9px;font-weight:600;}
 
-/* Usage (left) + platform fee (right), then total and effective cost */
-.price-split{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 20px;margin-top:18px;}
-.price-label{font-size:12px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:6px;}
-.price-block.fee{text-align:right;}
-.price-display{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;}
-.price-block.fee .price-display{justify-content:flex-end;}
+.price-display{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:18px;}
 .price-num{font-size:34px;font-weight:900;letter-spacing:-1.2px;line-height:1;}
-.price-plus{font-size:24px;font-weight:700;color:rgba(255,255,255,0.45);line-height:1;}
 .price-period{font-size:14px;color:rgba(255,255,255,0.6);font-weight:600;}
+.min-note{margin-left:auto;font-size:13px;font-weight:600;color:rgba(255,255,255,0.5);}
+.min-note.active{color:#fff;}
 .total-box{
   display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;
   margin-top:14px;padding:12px 16px;border-radius:12px;
@@ -123,7 +119,7 @@ body{
   <div class="head">
     <h1>Property pricing</h1>
     <div class="covers">Covers audiences and API enrichment</div>
-    <p>Pay per property as you grow, plus a flat monthly platform fee. Once your usage passes the unlimited tier price, switch to a flat monthly fee.</p>
+    <p>Pay per property as you grow, from a £2,500 minimum order a month. Once your usage passes the unlimited tier price, switch to a flat monthly fee.</p>
   </div>
 
   <div class="grid">
@@ -136,27 +132,14 @@ body{
       <input type="range" class="slider" id="callSlider" min="0" max="1000000" step="500" value="5000" aria-label="Properties per month">
       <div class="ticks"><span>0</span><span>250k</span><span>500k</span><span>750k</span><span>1m+</span></div>
 
-      <div class="price-split">
-        <div class="price-block">
-          <div class="price-label">Usage</div>
-          <div class="price-display">
-            <span class="price-num usage" id="paygPrice">£800</span>
-            <span class="price-period">/ month</span>
-          </div>
-        </div>
-        <div class="price-block fee">
-          <div class="price-label">Platform fee</div>
-          <div class="price-display">
-            <span class="price-plus">+</span>
-            <span class="price-num" id="feePrice">£2,000</span>
-            <span class="price-period">/ month</span>
-          </div>
-        </div>
+      <div class="price-display">
+        <span class="price-num usage" id="paygPrice">£2,500</span>
+        <span class="price-period">/ month</span>
+        <span class="min-note active" id="minNote">£2,500 minimum order</span>
       </div>
 
       <div class="total-box">
-        <div class="total-item">Total<b id="totalPrice">£2,800</b>/ month</div>
-        <div class="total-item">Effective cost<b id="effCost">56p</b>/ property</div>
+        <div class="total-item">Effective cost<b id="effCost">50p</b>/ property</div>
       </div>
 
       <div class="tier-heading">Price decreases rapidly with volume</div>
@@ -187,7 +170,7 @@ body{
     </div>
   </div>
 
-  <p class="foot">Outra property data cannot be stored and reused across multiple clients. Each new customer requires a fresh API call.<br>The platform fee applies to both pay per property and the unlimited tier. All prices exclude VAT.</p>
+  <p class="foot">Outra property data cannot be stored and reused across multiple clients. Each new customer requires a fresh API call.<br>All prices exclude VAT.</p>
 </div>
 
 <script>
@@ -196,7 +179,7 @@ body{
   // each band's rate applies only to the volume inside that band and the
   // bands add up (max:null = open-ended top band).
   var CAP = 15000;             // unlimited tier starting price ("from"), £ per month
-  var PLATFORM_FEE = 2000;     // flat platform fee, £ per month — added to usage for the total
+  var MIN_ORDER = 2500;        // minimum order value, £ per month
   var TIERS = [
     { max: 1000,   price: 20, label: 'Up to 1,000',            priceLabel: '20p / property' },
     { max: 10000,  price: 15, label: '1,001 – 10,000',       priceLabel: '15p / property' },
@@ -217,7 +200,7 @@ body{
 
   document.getElementById('suggestCap').textContent = gbp(CAP);
   document.getElementById('unlPrice').textContent = gbp(CAP);
-  document.getElementById('feePrice').textContent = gbp(PLATFORM_FEE);
+  document.getElementById('minNote').textContent = gbp(MIN_ORDER) + ' minimum order';
   tierTable.innerHTML = TIERS.map(function(r){
     return '<div class="tier-row"><span>' + r.label + '</span><span>' + r.priceLabel + '</span></div>';
   }).join('');
@@ -236,19 +219,18 @@ body{
       pence += (top - floor) * TIERS[k].price;
       floor = top;
     }
-    var cost = pence / 100;
-    var total = cost + PLATFORM_FEE;
-    // The platform fee is charged on both options, so the crossover compares usage only.
+    var atMin = pence / 100 < MIN_ORDER;
+    var cost = Math.max(pence / 100, MIN_ORDER);
     var saving = cost - CAP;
     var over = saving > 0;
 
     var rows = tierTable.querySelectorAll('.tier-row');
-    for (var j = 0; j < rows.length; j++) rows[j].classList.toggle('active', j === idx);
+    for (var j = 0; j < rows.length; j++) rows[j].classList.toggle('active', !atMin && j === idx);
+    document.getElementById('minNote').classList.toggle('active', atMin);
 
     document.getElementById('callNum').textContent = n.toLocaleString('en-GB') + (n >= +slider.max ? '+' : '');
     document.getElementById('paygPrice').textContent = gbp(cost);
-    document.getElementById('totalPrice').textContent = gbp(total);
-    document.getElementById('effCost').textContent = n > 0 ? perUnit(total / n) : '–';
+    document.getElementById('effCost').textContent = n > 0 ? perUnit(cost / n) : '–';
 
     document.getElementById('suggest').classList.toggle('show', over);
     document.getElementById('saving').classList.toggle('show', over);
