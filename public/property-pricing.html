@@ -140,7 +140,7 @@ body{
         <div class="price-block">
           <div class="price-label">Usage</div>
           <div class="price-display">
-            <span class="price-num usage" id="paygPrice">£1,100</span>
+            <span class="price-num usage" id="paygPrice">£800</span>
             <span class="price-period">/ month</span>
           </div>
         </div>
@@ -155,8 +155,8 @@ body{
       </div>
 
       <div class="total-box">
-        <div class="total-item">Total<b id="totalPrice">£3,100</b>/ month</div>
-        <div class="total-item">Effective cost<b id="effCost">62p</b>/ property</div>
+        <div class="total-item">Total<b id="totalPrice">£2,800</b>/ month</div>
+        <div class="total-item">Effective cost<b id="effCost">56p</b>/ property</div>
       </div>
 
       <div class="tier-heading">Price per property scales with volume*</div>
@@ -198,10 +198,10 @@ body{
   var CAP = 15000;             // unlimited tier starting price ("from"), £ per month
   var PLATFORM_FEE = 2000;     // flat platform fee, £ per month — added to usage for the total
   var TIERS = [
-    { max: 1000,   price: 30, label: 'Up to 1,000',            priceLabel: '30p / property' },
-    { max: 10000,  price: 20, label: '1,001 – 10,000',       priceLabel: '20p / property' },
-    { max: 100000, price: 15, label: '10,001 – 100,000',     priceLabel: '15p / property' },
-    { max: null,   price: 10, label: '100,001+',               priceLabel: '10p / property' }
+    { max: 1000,   price: 20, label: 'Up to 1,000',            priceLabel: '20p / property' },
+    { max: 10000,  price: 15, label: '1,001 – 10,000',       priceLabel: '15p / property' },
+    { max: 100000, price: 10, label: '10,001 – 100,000',     priceLabel: '10p / property' },
+    { max: null,   price: 5,  label: '100,001+',               priceLabel: '5p / property' }
   ];
 
   function gbp(n){ return '£' + Math.round(n).toLocaleString('en-GB'); }
