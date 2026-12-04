@@ -39,6 +39,11 @@
     { "source": "/propertypricing", "destination": "/propertypricing.html" },
     { "source": "/signature-segments/propertypricing", "destination": "/propertypricing.html" },
 
+    { "source": "/Property-pricing", "destination": "/property-pricing.html" },
+    { "source": "/property-pricing", "destination": "/property-pricing.html" },
+    { "source": "/signature-segments/Property-pricing", "destination": "/property-pricing.html" },
+    { "source": "/signature-segments/property-pricing", "destination": "/property-pricing.html" },
+
     { "source": "/DMaudiencepricing", "destination": "/dm-audience-pricing.html" },
     { "source": "/dmaudiencepricing", "destination": "/dm-audience-pricing.html" },
     { "source": "/signature-segments/DMaudiencepricing", "destination": "/dm-audience-pricing.html" },
