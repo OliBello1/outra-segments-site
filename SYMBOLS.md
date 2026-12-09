@@ -11,16 +11,16 @@ shared files. Find the symbol here first, then `Read` with a narrow
 
 Format: `LINE  kind  name`
 
-## api/_directmail.js (226 lines, 7 symbols)
+## api/_directmail.js (230 lines, 7 symbols)
 
 ```
     28  fn     dmEscape
     34  fn     dmCtaHtml
     47  data   DM_BENEFITS
-   146  fn     buildDirectMailSection
-   203  fn     buildAudienceCta
-   208  fn     buildPricingCta
-   215  fn     replaceHouseholdSection
+   147  fn     buildDirectMailSection
+   207  fn     buildAudienceCta
+   212  fn     buildPricingCta
+   219  fn     replaceHouseholdSection
 ```
 
 ## api/_render-helper.js (4108 lines, 53 symbols)
@@ -81,22 +81,22 @@ Format: `LINE  kind  name`
   4107  exp    module.exports
 ```
 
-## api/_stackt.js (241 lines, 13 symbols)
+## api/_stackt.js (269 lines, 13 symbols)
 
 ```
     18  data   STK_AUDIENCES
     31  data   STK_CATS
-    37  data   STK_COLUMNS
-    38  data   STK_DELIVERABLES
-    46  data   STK_TOTALS
-    54  fn     stkEscape
-   133  fn     stkCardHtml
-   172  fn     buildAudiencesSection
-   184  fn     stkNumCells
-   189  fn     stkTotalRow
-   197  fn     buildCommercialsSection
-   223  fn     stkReplaceSection
-   231  fn     applyStacktSections
+    38  data   STK_COLUMNS
+    39  data   STK_DELIVERABLES
+    53  data   STK_TOTALS
+    61  fn     stkEscape
+   157  fn     stkCardHtml
+   196  fn     buildAudiencesSection
+   208  fn     stkNumCells
+   214  fn     stkTotalRow
+   222  fn     buildCommercialsSection
+   251  fn     stkReplaceSection
+   259  fn     applyStacktSections
 ```
 
 ## api/microsite-auth.js (329 lines, 15 symbols)
@@ -133,17 +133,17 @@ Format: `LINE  kind  name`
     22  exp    module.exports
 ```
 
-## api/render.js (384 lines, 8 symbols)
+## api/render.js (385 lines, 8 symbols)
 
 ```
     31  data   SLUG_ALIASES
-   124  fn     applyAlias
-   155  fn     moveSectionBefore
-   163  fn     airtableGet
-   198  fn     escapeHtml
-   210  fn     renderGate
-   281  fn     renderNotFound
-   290  exp    module.exports
+   125  fn     applyAlias
+   156  fn     moveSectionBefore
+   164  fn     airtableGet
+   199  fn     escapeHtml
+   211  fn     renderGate
+   282  fn     renderNotFound
+   291  exp    module.exports
 ```
 
 ## builder-template-proposal.html (13276 lines)

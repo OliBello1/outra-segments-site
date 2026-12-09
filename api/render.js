@@ -115,6 +115,7 @@ SLUG_ALIASES.stackt = {
   postRender: (html) => stackt.applyStacktSections(
     directMail.replaceHouseholdSection(html, {
       logoText: 'Stackt',
+      logoImg: 'https://outra.vip/Stackt%20Logo.svg',
       headline: ['Precision targeting', 'across HubSpot, Direct Mail and Performance Marketing.'],
       desc: 'Outra identifies the households most likely to buy and puts beautifully produced direct mail through their door. Together, we help Stackt reach the right homes with something worth opening.',
     }),

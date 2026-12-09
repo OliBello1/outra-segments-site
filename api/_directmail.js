@@ -141,12 +141,16 @@ const DM_CALENDLY_JS = ''
 
 // logoCardStyle: the <style> block the stock propensity section emits (it
 // carries the desktop "Your Brand" logo-card rules the dashboard frame needs).
+// logoImg: brand logo URL for the dashboard logo card (else logoText).
 // headline: [first line, gradient second line] (plain text).
 // desc: replaces the paragraph under the headline (plain text).
 function buildDirectMailSection(opts) {
   const o = opts || {};
   const assetBase = o.assetBase || '/signature-segments/';
   const logoText = o.logoText || 'Your Brand';
+  const logoHtml = o.logoImg
+    ? '<img class="propensity-video-logo-img" src="' + dmEscape(o.logoImg) + '" alt="' + dmEscape(logoText) + '" />'
+    : '<span class="propensity-video-logo-img" style="font-weight:800;letter-spacing:-0.3px;line-height:1;white-space:nowrap;color:var(--outra-navy);">' + dmEscape(logoText) + '</span>';
   const headline = o.headline
     ? dmEscape(o.headline[0]) + ' <span class="gradient">' + dmEscape(o.headline[1]) + '</span>'
     : 'Precision targeting meets <span class="gradient">direct&nbsp;mail excellence.</span>';
@@ -185,7 +189,7 @@ function buildDirectMailSection(opts) {
     + '            </video>\n'
     + '            <img class="propensity-video-poster" src="' + assetBase + 'p2b-poster-mobile.jpg" alt="Household targeting dashboard" />\n'
     + '            <div class="propensity-video-logo-card">'
-    +                '<span class="propensity-video-logo-img" style="font-weight:800;letter-spacing:-0.3px;line-height:1;white-space:nowrap;color:var(--outra-navy);">' + dmEscape(logoText) + '</span>'
+    +                logoHtml
     +                '<span class="propensity-video-logo-caption">Illustrative household volumes</span>'
     +            '</div>\n'
     + '          </div>\n'

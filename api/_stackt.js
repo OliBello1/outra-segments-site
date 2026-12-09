@@ -33,15 +33,22 @@ const STK_CATS = {
   homemovers: { label: 'Home Movers', suit: '♠' },
 };
 
-// `null` = "Included".
+// One row per deliverable: short title, what's included (one line each), then
+// a price per column. `null` = "Included".
 const STK_COLUMNS = ['20k', '30k'];
 const STK_DELIVERABLES = [
-  { text: 'Full HubSpot enrichment (40k records), Outra 360 customer analysis and API integration with live enrichment (£5k per month for 3 months)',
+  { title: 'HubSpot enrichment & integration',
+    notes: ['Full enrichment of 40k HubSpot records', 'Outra 360 customer analysis', 'API integration with live enrichment', '£5k per month for 3 months'],
     values: ['£15,000', '£15,000'] },
-  { text: 'Direct mail, including bespoke audiences for acquisition and CRM reactivation, print and postage',
+  { title: 'Direct mail',
+    notes: ['Bespoke audiences for acquisition and CRM reactivation', 'Print and postage'],
     values: ['£24,000', '£35,000'] },
-  { text: 'Campaign strategy, audience selection and performance analysis', values: [null, null] },
-  { text: 'Fortnightly check-ins with Charlie, our Head of Performance, for the first 3 months', values: [null, null] },
+  { title: 'Campaign strategy',
+    notes: ['Audience selection and performance analysis'],
+    values: [null, null] },
+  { title: 'Performance check-ins',
+    notes: ['Fortnightly with Charlie, our Head of Performance', 'For the first 3 months'],
+    values: [null, null] },
 ];
 const STK_TOTALS = {
   value: ['£39,000', '£50,000'],
@@ -68,26 +75,35 @@ const STK_CSS = ''
   + '.stk-aud-note { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--text-muted); }\n'
   + '.stk-audiences .dm-audience-cta { margin-top: 48px; }\n'
   // ── Commercials ──
-  + '.stk-com-inner { max-width: 960px; margin: 0 auto; }\n'
-  + '.stk-com-card { background: #fff; border-radius: 18px; padding: 12px 36px 28px;'
+  // Four columns: deliverable | what's included | 20k | 30k. Titles and prices
+  // share a size and line-height so each row's first lines sit level.
+  + '.stk-com-inner { max-width: 1060px; margin: 0 auto; }\n'
+  + '.stk-com-card { background: #fff; border-radius: 18px; padding: 8px 36px 28px;'
   +   ' box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45); color: #14143c; }\n'
   + '.stk-com-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }\n'
-  + '.stk-com-table th, .stk-com-table td { padding: 18px 0; vertical-align: top; text-align: left; }\n'
-  + '.stk-com-table .stk-com-num { width: 150px; padding-left: 24px; text-align: right; white-space: nowrap; }\n'
-  + '.stk-com-table thead th { padding: 18px 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px;'
-  +   ' text-transform: uppercase; color: rgba(20, 24, 60, 0.5); vertical-align: bottom; }\n'
+  + '.stk-com-table th, .stk-com-table td { padding: 22px 0; vertical-align: top; text-align: left; }\n'
+  + '.stk-com-table .stk-com-title { width: 25%; padding-right: 28px; font-size: 16px; font-weight: 700; line-height: 1.45; }\n'
+  + '.stk-com-table .stk-com-notes-cell { padding-right: 24px; }\n'
+  + '.stk-com-table .stk-com-num { width: 136px; padding-left: 16px; text-align: right; white-space: nowrap; }\n'
+  + '.stk-com-table thead th { padding: 22px 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.7px;'
+  +   ' text-transform: uppercase; color: rgba(20, 24, 60, 0.45); vertical-align: bottom; }\n'
   + '.stk-com-vol { display: block; margin-bottom: 2px; font-size: 22px; font-weight: 800; letter-spacing: -0.4px;'
   +   ' text-transform: none; color: #14143c; }\n'
-  + '.stk-com-table tbody td { border-top: 1px solid rgba(20, 24, 60, 0.08); font-size: 15px; line-height: 1.55; }\n'
+  + '.stk-com-table tbody td { border-top: 1px solid rgba(20, 24, 60, 0.08); }\n'
   + '.stk-com-table tbody tr:first-child td { border-top-color: rgba(20, 24, 60, 0.16); }\n'
-  + '.stk-com-table tbody .stk-com-num { font-size: 16px; font-weight: 700; }\n'
+  + '.stk-com-table tbody .stk-com-num { font-size: 16px; font-weight: 700; line-height: 1.45; }\n'
+  + '.stk-com-notes { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: rgba(20, 24, 60, 0.66); }\n'
+  + '.stk-com-notes li { position: relative; padding-left: 14px; }\n'
+  + '.stk-com-notes li + li { margin-top: 3px; }\n'
+  + '.stk-com-notes li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px;'
+  +   ' border-radius: 50%; background: rgba(20, 24, 60, 0.2); }\n'
   + '.stk-com-incl { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;'
   +   ' color: rgba(20, 24, 60, 0.6); }\n'
   + '.stk-com-incl svg { width: 14px; height: 14px; fill: none; stroke: #3DB39E; stroke-width: 2.2;'
   +   ' stroke-linecap: round; stroke-linejoin: round; }\n'
   // Totals: value (quiet) → commitment price (beige surface) → saving.
-  + '.stk-com-table tfoot td { padding: 14px 0; font-size: 15px; vertical-align: middle; }\n'
-  + '.stk-com-table tfoot tr:first-child td { border-top: 1px solid rgba(20, 24, 60, 0.16); padding-top: 20px; }\n'
+  + '.stk-com-table tfoot td { padding: 14px 0; font-size: 15px; line-height: 1.45; vertical-align: middle; }\n'
+  + '.stk-com-table tfoot tr:first-child td { border-top: 1px solid rgba(20, 24, 60, 0.16); padding-top: 22px; }\n'
   + '.stk-com-value td { color: rgba(20, 24, 60, 0.6); font-weight: 600; }\n'
   + '.stk-com-price td { background: rgba(240, 226, 196, 0.38); font-weight: 800; }\n'
   + '.stk-com-price td:first-child { padding-left: 18px; border-radius: 12px 0 0 12px; }\n'
@@ -96,6 +112,12 @@ const STK_CSS = ''
   + '.stk-com-saving td { font-weight: 700; }\n'
   + '.stk-com-saving .stk-com-num span { display: inline-block; padding: 3px 10px; border-radius: 100px;'
   +   ' background: rgba(61, 179, 158, 0.12); color: #2a8f7d; }\n'
+  // Header wordmark: 38px (the renderer's inline height) makes the Stackt
+  // letters ~25% taller than Outra's; 30px matches them. Phones already shrink
+  // both logos, so this only applies above that breakpoint.
+  + '@media (min-width: 761px) {\n'
+  + '  .site-header .logo-partner-img { height: 30px !important; }\n'
+  + '}\n'
   + '@media (max-width: 1100px) {\n'
   + '  .stk-aud-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n'
   + '}\n'
@@ -113,6 +135,8 @@ const STK_CSS = ''
   + '  .stk-com-table tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }\n'
   + '  .stk-com-table th, .stk-com-table td { padding: 0; }\n'
   + '  .stk-com-table tr > :first-child { grid-column: 1 / -1; padding: 16px 0 10px; }\n'
+  + '  .stk-com-table .stk-com-title { width: auto; padding: 18px 0 6px; }\n'
+  + '  .stk-com-table .stk-com-notes-cell { grid-column: 1 / -1; padding: 0 0 14px; }\n'
   + '  .stk-com-table .stk-com-num { width: auto; padding: 0 0 16px; text-align: left; }\n'
   + '  .stk-com-table .stk-com-num::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 11px;'
   +   ' font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(20, 24, 60, 0.45); }\n'
@@ -186,8 +210,9 @@ function stkNumCells(values) {
     + (v === null ? '<span class="stk-com-incl">' + STK_CHECK + 'Included</span>' : stkEscape(v)) + '</td>').join('');
 }
 
+// Totals have no notes, so the label spans the first two columns.
 function stkTotalRow(cls, label, values, wrap) {
-  return '<tr class="' + cls + '"><td>' + label + '</td>'
+  return '<tr class="' + cls + '"><td colspan="2">' + label + '</td>'
     + values.map((v, i) => '<td class="stk-com-num" data-label="' + STK_COLUMNS[i] + ' mailers">'
       + (wrap ? '<span>' + v + '</span>' : v) + '</td>').join('')
     + '</tr>';
@@ -196,14 +221,17 @@ function stkTotalRow(cls, label, values, wrap) {
 // `cta` closes the section.
 function buildCommercialsSection(cta) {
   const head = STK_COLUMNS.map((c) => '<th class="stk-com-num" scope="col"><span class="stk-com-vol">' + c + '</span>mailers</th>').join('');
-  const rows = STK_DELIVERABLES.map((d) => '<tr><td>' + stkEscape(d.text) + '</td>' + stkNumCells(d.values) + '</tr>').join('');
+  const rows = STK_DELIVERABLES.map((d) => '<tr>'
+    + '<td class="stk-com-title">' + stkEscape(d.title) + '</td>'
+    + '<td class="stk-com-notes-cell"><ul class="stk-com-notes">' + d.notes.map((n) => '<li>' + stkEscape(n) + '</li>').join('') + '</ul></td>'
+    + stkNumCells(d.values) + '</tr>').join('');
   return ''
     + '<section class="prop-commercials">\n'
     + '  <div class="stk-com-inner">\n'
     + '    <div class="prop-commercials-header"><h2 class="prop-commercials-title">Commercials</h2></div>\n'
     + '    <div class="stk-com-card">\n'
     + '      <table class="stk-com-table">\n'
-    + '        <thead><tr><th scope="col">Deliverable</th>' + head + '</tr></thead>\n'
+    + '        <thead><tr><th scope="col">Deliverable</th><th scope="col">What’s included</th>' + head + '</tr></thead>\n'
     + '        <tbody>' + rows + '</tbody>\n'
     + '        <tfoot>'
     +            stkTotalRow('stk-com-value', 'Total programme value', STK_TOTALS.value)
