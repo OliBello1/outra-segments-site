@@ -46,7 +46,7 @@ const STK_DELIVERABLES = [
     notes: ['Fortnightly with Charlie, our Head of Performance', 'For the first 3 months'],
     price: null },
 ];
-const STK_TOTALS = { value: '£39,000', price: '£29,500', saving: '£9,500' };
+const STK_TOTALS = { value: '£39,500', price: '£29,500', saving: '£10,000' };
 const STK_ADDON = { lead: 'Need more reach?', text: 'Add another 10k mailers at any point during the campaign for an extra £10,000.' };
 
 const STK_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
