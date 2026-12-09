@@ -20,6 +20,7 @@ const https = require('https');
 const { renderHtml } = require('./_render-helper');
 const auth = require('./microsite-auth'); // exports parseCookies, verifySessionToken, isSessionValid, COOKIE_PREFIX
 const directMail = require('./_directmail'); // Outra x Zap Post section for the DirectMail alias
+const stackt = require('./_stackt'); // audience cards + proposal table for the Stackt alias
 
 const TABLE = 'Branded Pages';
 
@@ -98,6 +99,26 @@ const SLUG_ALIASES = {
       .replace(/<\/section>(\s*<!--\s*SEC_END:g-commercials\s*-->)/,
         (m, end) => directMail.buildPricingCta() + '</section>' + end),
   },
+};
+
+// Outra x Stackt proposal page: the DirectMail page with the Stackt logo in
+// place of Zap Post, five audience cards in place of the category guide and a
+// fixed proposal table in place of the pricing slider (api/_stackt.js).
+SLUG_ALIASES.stackt = {
+  source: 'Bonsoir',
+  overrides: Object.assign({}, SLUG_ALIASES.directmail.overrides, {
+    'Slug': 'Stackt',
+    'Brand Name': 'Stackt',
+    'Logo URL': 'https://outra.vip/Stackt%20Logo.svg',
+  }),
+  moveBefore: SLUG_ALIASES.directmail.moveBefore,
+  postRender: (html) => stackt.applyStacktSections(
+    directMail.replaceHouseholdSection(html, {
+      logoText: 'Stackt',
+      headline: ['Precision targeting', 'across HubSpot, Direct Mail and Performance Marketing.'],
+      desc: 'Outra identifies the households most likely to buy and puts beautifully produced direct mail through their door. Together, we help Stackt reach the right homes with something worth opening.',
+    }),
+    { audiences: directMail.buildAudienceCta(), pricing: directMail.buildPricingCta() }),
 };
 
 function applyAlias(record, alias) {

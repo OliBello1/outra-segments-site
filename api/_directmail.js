@@ -4,7 +4,7 @@
 // block via the DirectMail alias postRender hook in api/render.js. Reuses the
 // template's propensity-* header, green panel and dashboard video frame, and
 // adds dm-* rules for the layout, benefit cards, mailer visual and CTAs.
-// No other page uses this file.
+// The Stackt alias reuses it too, with its own copy (see api/_stackt.js).
 //
 // Desktop layout: hero + CTAs, then one screen-height block — mailer with the
 // three benefit cards beneath it on the left, the household map on the right
@@ -141,10 +141,16 @@ const DM_CALENDLY_JS = ''
 
 // logoCardStyle: the <style> block the stock propensity section emits (it
 // carries the desktop "Your Brand" logo-card rules the dashboard frame needs).
+// headline: [first line, gradient second line] (plain text).
+// desc: replaces the paragraph under the headline (plain text).
 function buildDirectMailSection(opts) {
   const o = opts || {};
   const assetBase = o.assetBase || '/signature-segments/';
   const logoText = o.logoText || 'Your Brand';
+  const headline = o.headline
+    ? dmEscape(o.headline[0]) + ' <span class="gradient">' + dmEscape(o.headline[1]) + '</span>'
+    : 'Precision targeting meets <span class="gradient">direct&nbsp;mail excellence.</span>';
+  const desc = o.desc ? dmEscape(o.desc) : 'Outra identifies the households most likely to buy. Zap Post brings your brand to their doorstep with beautifully produced direct mail. Together, we help you reach the right homes with something worth opening.';
   const benefits = DM_BENEFITS.map((b) => ''
     + '<div class="dm-benefit">'
     +   '<h3 class="dm-benefit-title"><span class="dm-benefit-icon" aria-hidden="true">' + b.icon + '</span>' + dmEscape(b.title) + '</h3>'
@@ -156,8 +162,8 @@ function buildDirectMailSection(opts) {
     + '<section class="propensity-section dm-section">\n'
     + '  <div class="propensity-inner">\n'
     + '    <div class="propensity-header">\n'
-    + '      <h1 class="propensity-headline">Precision targeting meets <span class="gradient">direct&nbsp;mail excellence.</span></h1>\n'
-    + '      <p class="propensity-desc">Outra identifies the households most likely to buy. Zap Post brings your brand to their doorstep with beautifully produced direct mail. Together, we help you reach the right homes with something worth opening.</p>\n'
+    + '      <h1 class="propensity-headline">' + headline + '</h1>\n'
+    + '      <p class="propensity-desc">' + desc + '</p>\n'
     + '      ' + dmCtaHtml('') + '\n'
     + '    </div>\n'
     + '    <div class="dm-body">\n'
@@ -204,12 +210,13 @@ function buildPricingCta() {
 }
 
 // Swap the rendered g-household block for the DirectMail section, keeping the
-// SEC markers so later section moves still find it.
-function replaceHouseholdSection(html) {
+// SEC markers so later section moves still find it. `opts` passes through to
+// buildDirectMailSection (e.g. logoText, desc for another brand's page).
+function replaceHouseholdSection(html, opts) {
   const re = /(<!--\s*SEC_START:g-household\s*-->)([\s\S]*?)(<!--\s*SEC_END:g-household\s*-->)/;
   return html.replace(re, (m, start, block, end) => {
     const style = (block.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
-    return start + '\n' + buildDirectMailSection({ logoCardStyle: style }) + end;
+    return start + '\n' + buildDirectMailSection(Object.assign({ logoCardStyle: style }, opts)) + end;
   });
 }
 
