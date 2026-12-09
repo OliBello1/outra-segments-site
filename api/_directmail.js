@@ -144,6 +144,7 @@ const DM_CALENDLY_JS = ''
 // logoImg: brand logo URL for the dashboard logo card (else logoText).
 // headline: [first line, gradient second line] (plain text).
 // desc: replaces the paragraph under the headline (plain text); '' drops it.
+// cta: false drops the "Book a call" button (and the Calendly script).
 function buildDirectMailSection(opts) {
   const o = opts || {};
   const assetBase = o.assetBase || '/signature-segments/';
@@ -168,7 +169,7 @@ function buildDirectMailSection(opts) {
     + '    <div class="propensity-header">\n'
     + '      <h1 class="propensity-headline">' + headline + '</h1>\n'
     + (desc ? '      <p class="propensity-desc">' + desc + '</p>\n' : '')
-    + '      ' + dmCtaHtml('') + '\n'
+    + (o.cta === false ? '' : '      ' + dmCtaHtml('') + '\n')
     + '    </div>\n'
     + '    <div class="dm-body">\n'
     + '      <div class="dm-grid">\n'
@@ -199,7 +200,7 @@ function buildDirectMailSection(opts) {
     + '    </div>\n'
     + '  </div>\n'
     + '</section>\n'
-    + DM_CALENDLY_JS;
+    + (o.cta === false ? '' : DM_CALENDLY_JS);
 }
 
 // The same CTA closing the audience chooser (g-search). It carries

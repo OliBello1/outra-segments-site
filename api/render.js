@@ -140,8 +140,8 @@ SLUG_ALIASES.stackt = {
       logoImg: 'https://outra.vip/Stackt%20Logo.svg',
       headline: ['Precision targeting', 'across HubSpot, Direct Mail and Performance Marketing.'],
       desc: '',
-    }),
-    directMail.buildPricingCta()),
+      cta: false,
+    })),
 };
 
 function applyAlias(record, alias) {

@@ -11,16 +11,16 @@ shared files. Find the symbol here first, then `Read` with a narrow
 
 Format: `LINE  kind  name`
 
-## api/_directmail.js (230 lines, 7 symbols)
+## api/_directmail.js (231 lines, 7 symbols)
 
 ```
     28  fn     dmEscape
     34  fn     dmCtaHtml
     47  data   DM_BENEFITS
-   147  fn     buildDirectMailSection
-   207  fn     buildAudienceCta
-   212  fn     buildPricingCta
-   219  fn     replaceHouseholdSection
+   148  fn     buildDirectMailSection
+   208  fn     buildAudienceCta
+   213  fn     buildPricingCta
+   220  fn     replaceHouseholdSection
 ```
 
 ## api/_render-helper.js (4108 lines, 53 symbols)
@@ -136,18 +136,18 @@ Format: `LINE  kind  name`
     22  exp    module.exports
 ```
 
-## api/render.js (408 lines, 9 symbols)
+## api/render.js (407 lines, 9 symbols)
 
 ```
     31  data   SLUG_ALIASES
    108  data   FIRST_PARTY_FIELDS
-   148  fn     applyAlias
-   179  fn     moveSectionBefore
-   187  fn     airtableGet
-   222  fn     escapeHtml
-   234  fn     renderGate
-   305  fn     renderNotFound
-   314  exp    module.exports
+   147  fn     applyAlias
+   178  fn     moveSectionBefore
+   186  fn     airtableGet
+   221  fn     escapeHtml
+   233  fn     renderGate
+   304  fn     renderNotFound
+   313  exp    module.exports
 ```
 
 ## builder-template-proposal.html (13276 lines)
