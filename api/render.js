@@ -131,7 +131,6 @@ SLUG_ALIASES.stackt = {
       'g-casestudies', 'g-aji-case', 'g-team', 'g-commercials-beagle', 'g-getintouch']),
     // CRM entry stats: Stackt's HubSpot base.
     'First Party Metric 1 Value': '42k',
-    'First Party Metric 1 Label': 'Records',
     'First Party Metric 2 Value': '97%',
   }),
   moveBefore: SLUG_ALIASES.directmail.moveBefore,
