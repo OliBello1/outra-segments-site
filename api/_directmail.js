@@ -143,7 +143,7 @@ const DM_CALENDLY_JS = ''
 // carries the desktop "Your Brand" logo-card rules the dashboard frame needs).
 // logoImg: brand logo URL for the dashboard logo card (else logoText).
 // headline: [first line, gradient second line] (plain text).
-// desc: replaces the paragraph under the headline (plain text).
+// desc: replaces the paragraph under the headline (plain text); '' drops it.
 function buildDirectMailSection(opts) {
   const o = opts || {};
   const assetBase = o.assetBase || '/signature-segments/';
@@ -154,7 +154,7 @@ function buildDirectMailSection(opts) {
   const headline = o.headline
     ? dmEscape(o.headline[0]) + ' <span class="gradient">' + dmEscape(o.headline[1]) + '</span>'
     : 'Precision targeting meets <span class="gradient">direct&nbsp;mail excellence.</span>';
-  const desc = o.desc ? dmEscape(o.desc) : 'Outra identifies the households most likely to buy. Zap Post brings your brand to their doorstep with beautifully produced direct mail. Together, we help you reach the right homes with something worth opening.';
+  const desc = o.desc !== undefined ? dmEscape(o.desc) : 'Outra identifies the households most likely to buy. Zap Post brings your brand to their doorstep with beautifully produced direct mail. Together, we help you reach the right homes with something worth opening.';
   const benefits = DM_BENEFITS.map((b) => ''
     + '<div class="dm-benefit">'
     +   '<h3 class="dm-benefit-title"><span class="dm-benefit-icon" aria-hidden="true">' + b.icon + '</span>' + dmEscape(b.title) + '</h3>'
@@ -167,7 +167,7 @@ function buildDirectMailSection(opts) {
     + '  <div class="propensity-inner">\n'
     + '    <div class="propensity-header">\n'
     + '      <h1 class="propensity-headline">' + headline + '</h1>\n'
-    + '      <p class="propensity-desc">' + desc + '</p>\n'
+    + (desc ? '      <p class="propensity-desc">' + desc + '</p>\n' : '')
     + '      ' + dmCtaHtml('') + '\n'
     + '    </div>\n'
     + '    <div class="dm-body">\n'

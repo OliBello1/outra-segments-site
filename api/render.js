@@ -101,15 +101,38 @@ const SLUG_ALIASES = {
   },
 };
 
+// The CRM enrichment section (g-firstparty) as Loaf2 shows it is the renderer's
+// default copy, so clear any of these the source record sets and let the
+// defaults (with the alias's brand name and logo) apply. The Stackt overrides
+// below are applied after this, so they still win.
+const FIRST_PARTY_FIELDS = ['First Party Heading', 'First Party Desc', 'First Party Metric 1 Value',
+  'First Party Metric 1 Label', 'First Party Metric 2 Value', 'First Party Metric 2 Label',
+  'First Party Disclaimer', 'CRM Heading', 'CRM Badge', 'CRM Badge Enabled', 'CRM Properties JSON',
+  'CRM Profile Name', 'CRM Profile Subtitle', 'CRM Toggle Left', 'CRM Toggle Right',
+  'CRM Stat 1 Value', 'CRM Stat 1 Label', 'CRM Stat 2 Value', 'CRM Stat 2 Label',
+  'CRM Stat 3 Value', 'CRM Stat 3 Label', 'Score Title', 'Score RFV R', 'Score RFV F', 'Score RFV V',
+  'Score RFV O1', 'Score RFV O2', 'Score RFV Row 4 Enabled', 'Score RFV Row 4 Label',
+  'Score RFV Row 4 Pills JSON', 'Score Bars JSON', 'Insight Title', 'Insight Cards JSON',
+  'Activate Title', 'Activate Bullet 1', 'Activate Bullet 2', 'Activate Bullet 3'];
+
 // Outra x Stackt proposal page: the DirectMail page with the Stackt logo in
-// place of Zap Post, five audience cards in place of the category guide and a
-// fixed proposal table in place of the pricing slider (api/_stackt.js).
+// place of Zap Post, five audience cards in place of the category guide, the
+// CRM enrichment section under them, and a fixed proposal table in place of
+// the pricing slider (api/_stackt.js).
 SLUG_ALIASES.stackt = {
   source: 'Bonsoir',
-  overrides: Object.assign({}, SLUG_ALIASES.directmail.overrides, {
+  overrides: Object.assign({}, SLUG_ALIASES.directmail.overrides,
+    Object.fromEntries(FIRST_PARTY_FIELDS.map((k) => [k, undefined])), {
     'Slug': 'Stackt',
     'Brand Name': 'Stackt',
     'Logo URL': 'https://outra.vip/Stackt%20Logo.svg',
+    'Section Order': JSON.stringify(['g-header', 'g-household', 'g-trusted', 'g-search', 'g-firstparty', 'g-commercials']),
+    'Section Hidden': JSON.stringify(['g-hero', 'g-channels', 'g-closedloop',
+      'g-casestudies', 'g-aji-case', 'g-team', 'g-commercials-beagle', 'g-getintouch']),
+    // CRM entry stats: Stackt's HubSpot base.
+    'First Party Metric 1 Value': '42k',
+    'First Party Metric 1 Label': 'Records',
+    'First Party Metric 2 Value': '97%',
   }),
   moveBefore: SLUG_ALIASES.directmail.moveBefore,
   postRender: (html) => stackt.applyStacktSections(
@@ -117,9 +140,9 @@ SLUG_ALIASES.stackt = {
       logoText: 'Stackt',
       logoImg: 'https://outra.vip/Stackt%20Logo.svg',
       headline: ['Precision targeting', 'across HubSpot, Direct Mail and Performance Marketing.'],
-      desc: 'Outra identifies the households most likely to buy and puts beautifully produced direct mail through their door. Together, we help Stackt reach the right homes with something worth opening.',
+      desc: '',
     }),
-    { audiences: directMail.buildAudienceCta(), pricing: directMail.buildPricingCta() }),
+    directMail.buildPricingCta()),
 };
 
 function applyAlias(record, alias) {

@@ -81,22 +81,25 @@ Format: `LINE  kind  name`
   4107  exp    module.exports
 ```
 
-## api/_stackt.js (269 lines, 13 symbols)
+## api/_stackt.js (383 lines, 16 symbols)
 
 ```
     18  data   STK_AUDIENCES
-    31  data   STK_CATS
-    38  data   STK_COLUMNS
-    39  data   STK_DELIVERABLES
-    53  data   STK_TOTALS
-    61  fn     stkEscape
-   157  fn     stkCardHtml
-   196  fn     buildAudiencesSection
-   208  fn     stkNumCells
-   214  fn     stkTotalRow
-   222  fn     buildCommercialsSection
-   251  fn     stkReplaceSection
-   259  fn     applyStacktSections
+    26  data   STK_CATS
+    35  data   STK_DELIVERABLES
+    49  data   STK_TOTALS
+    50  data   STK_ADDON
+    54  fn     stkEscape
+   198  fn     stkCardHtml
+   222  fn     buildAudiencesSection
+   233  fn     stkPriceCell
+   239  fn     stkTotalRow
+   245  fn     buildCommercialsSection
+   281  data   STK_MAP_CENTER
+   286  fn     stkCrmMap
+   354  fn     buildCrmMapScript
+   361  fn     stkReplaceSection
+   369  fn     applyStacktSections
 ```
 
 ## api/microsite-auth.js (329 lines, 15 symbols)
@@ -133,17 +136,18 @@ Format: `LINE  kind  name`
     22  exp    module.exports
 ```
 
-## api/render.js (385 lines, 8 symbols)
+## api/render.js (408 lines, 9 symbols)
 
 ```
     31  data   SLUG_ALIASES
-   125  fn     applyAlias
-   156  fn     moveSectionBefore
-   164  fn     airtableGet
-   199  fn     escapeHtml
-   211  fn     renderGate
-   282  fn     renderNotFound
-   291  exp    module.exports
+   108  data   FIRST_PARTY_FIELDS
+   148  fn     applyAlias
+   179  fn     moveSectionBefore
+   187  fn     airtableGet
+   222  fn     escapeHtml
+   234  fn     renderGate
+   305  fn     renderNotFound
+   314  exp    module.exports
 ```
 
 ## builder-template-proposal.html (13276 lines)
