@@ -88,13 +88,13 @@ const STK_CITY_DEF = [
 const STK_CITIES = [
   { key: 'london', name: 'London', total: '27,115', shareVal: '0.1%', shareLabel: 'of UK households',
     note: 'London here means postcode districts fully within the M25.',
-    map: 'stackt-map-london.jpg', mapAlt: 'Greater London, shaded by where this audience lives', mapPos: '56% 52%',
+    map: 'stackt-map-london.jpg', mapAlt: 'Greater London, shaded by where this audience lives', mapCentre: [0.56, 0.52],
     // Top 20. The deck's top 10 are the dashboard figures reduced by 15%;
     // positions 11-20 are reduced the same way.
     postcodes: [['E14', 1147], ['SW11', 709], ['SE1', 609], ['E1', 563], ['N1', 526], ['CR0', 389], ['SW6', 388], ['W2', 372], ['SW19', 366], ['NW6', 361],
       ['E16', 356], ['NW1', 351], ['N4', 340], ['SW18', 322], ['SW8', 319], ['N7', 306], ['NW3', 304], ['E3', 292], ['SE16', 275], ['SE10', 269]] },
   { key: 'manchester', name: 'Manchester', total: '3,798', shareVal: '0.01%', shareLabel: 'of UK households',
-    map: 'stackt-map-manchester.jpg', mapAlt: 'Greater Manchester, shaded by where this audience lives', mapPos: '53% 51%',
+    map: 'stackt-map-manchester.jpg', mapAlt: 'Greater Manchester, shaded by where this audience lives', mapCentre: [0.53, 0.51],
     // Top 20, derived the same way as London's.
     postcodes: [['M3', 488], ['M15', 368], ['M4', 347], ['M1', 288], ['M5', 252], ['M20', 186], ['M50', 184], ['M16', 138], ['M6', 94], ['M14', 89],
       ['BL1', 82], ['M33', 65], ['M30', 53], ['M7', 52], ['M21', 48], ['SK1', 40], ['SK9', 39], ['BL9', 33], ['M8', 31], ['M26', 29]] },
@@ -408,9 +408,10 @@ function stkCityPanel(c, i) {
     + '<span class="stk-pc-n">' + stkNum(n) + '</span></li>').join('');
   return ''
     + '<div class="stk-city" id="stk-city-' + c.key + '" data-city="' + c.key + '" role="tabpanel" aria-labelledby="stk-tab-' + c.key + '"' + (i ? ' hidden' : '') + '>'
-    // mapPos centres the cover crop on the shaded area (measured per image).
+    // mapCentre is where the shaded area's centre sits in the image (measured
+    // per image, as fractions); the script centres the cover crop on it.
     +   '<div class="stk-city-map"><img src="/' + c.map + '" alt="' + stkEscape(c.mapAlt) + '" loading="lazy"'
-    +     ' style="object-position:' + c.mapPos + '"></div>'
+    +     ' data-cx="' + c.mapCentre[0] + '" data-cy="' + c.mapCentre[1] + '"></div>'
     +   '<div class="stk-city-stat"><div class="stk-city-stat-main"><span class="stk-city-num">' + c.total + '</span>'
     +     '<span class="stk-city-num-label">households in ' + stkEscape(c.name) + '</span></div>'
     +     '<div class="stk-city-share"><span class="stk-city-share-val">' + stkEscape(c.shareVal) + '</span>'
@@ -430,6 +431,7 @@ const STK_CITIES_JS = ''
   + '    for (var i = 0; i < tabs.length; i++) { var on = tabs[i].getAttribute("data-city") === city;\n'
   + '      tabs[i].setAttribute("aria-selected", on ? "true" : "false"); tabs[i].tabIndex = on ? 0 : -1; }\n'
   + '    for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-city") !== city;\n'
+  + '    fitMaps();\n'
   + '  }\n'
   + '  for (var k = 0; k < tabs.length; k++) (function (b, idx) {\n'
   + '    b.addEventListener("click", function () { show(b.getAttribute("data-city")); });\n'
@@ -439,6 +441,23 @@ const STK_CITIES_JS = ''
   + '      n.focus(); show(n.getAttribute("data-city"));\n'
   + '    });\n'
   + '  })(tabs[k], k);\n'
+  // Centre each map's cover crop on its shaded area: scale the image as
+  // object-fit: cover does, find where the measured centre lands, and pick the
+  // object-position that puts it at the frame's centre (clamped to the edges).
+  + '  var maps = root.querySelectorAll(".stk-city-map img");\n'
+  + '  function fitMap(img) {\n'
+  + '    var box = img.parentNode, cw = box.clientWidth, ch = box.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;\n'
+  + '    if (!cw || !ch || !nw || !nh) return;\n'
+  + '    var s = Math.max(cw / nw, ch / nh), iw = nw * s, ih = nh * s, ox = iw - cw, oy = ih - ch;\n'
+  + '    var bx = parseFloat(img.getAttribute("data-cx")), by = parseFloat(img.getAttribute("data-cy"));\n'
+  + '    var px = ox > 1 ? Math.min(1, Math.max(0, (bx * iw - cw / 2) / ox)) : 0.5;\n'
+  + '    var py = oy > 1 ? Math.min(1, Math.max(0, (by * ih - ch / 2) / oy)) : 0.5;\n'
+  + '    img.style.objectPosition = (px * 100).toFixed(1) + "% " + (py * 100).toFixed(1) + "%";\n'
+  + '  }\n'
+  + '  function fitMaps() { for (var i = 0; i < maps.length; i++) fitMap(maps[i]); }\n'
+  + '  for (var q = 0; q < maps.length; q++) maps[q].addEventListener("load", fitMaps);\n'
+  + '  window.addEventListener("resize", fitMaps);\n'
+  + '  fitMaps();\n'
   + '  var lists = root.querySelectorAll(".stk-city-pc ol");\n'
   + '  for (var m = 0; m < lists.length; m++) (function (ol) {\n'
   + '    function edge() { ol.classList.toggle("is-more", ol.scrollTop + ol.clientHeight < ol.scrollHeight - 2); }\n'
