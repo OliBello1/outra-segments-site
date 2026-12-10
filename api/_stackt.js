@@ -9,7 +9,7 @@
 //     back (this is a direct-mail page).
 //   - g-commercials: the slider/ROI pricing gives way to one fixed package that
 //     reads top-down: an intro line, the deliverables, then total value,
-//     commitment price and saving, with the optional extra mailers last.
+//     then the year-end offer (commitment price and saving).
 //
 // Plain JS with no requires so a local mock can load it with <script src>.
 
@@ -33,22 +33,25 @@ const STK_CATS = {
 // ── Commercials copy ──
 const STK_INTRO = 'The intelligence layer, plus a direct mail and retargeting campaign from the end of January onwards, to unlock the next level of growth for Stackt.';
 // One row per deliverable: short title, what's included (one line each), price.
-// `null` = "Included". `icon` names one or two entries in STK_ICONS.
+// `null` = "Included". `icon` names entries in STK_ICONS; two stack vertically.
 const STK_DELIVERABLES = [
   { title: 'HubSpot enrichment & integration', icon: ['hubspot'],
-    notes: ['Full enrichment of 40k HubSpot records', 'Outra 360 customer analysis', 'API integration with live enrichment', '£5k per month for 3 months'],
+    notes: ['Full enrichment of 40k HubSpot records',
+      'Outra 360 customer analysis to identify exactly who the Stackt customer is at a household level',
+      'Live enrichment via API, so every new HubSpot contact is enriched as it comes in',
+      '£5k per month for 3 months'],
     price: '£15,000' },
   { title: 'Direct mail', icon: ['mail'],
-    notes: ['20k mailers', 'Bespoke audiences for acquisition and CRM reactivation', 'Print and postage'],
+    notes: ['20k mailers', 'Bespoke audiences for acquisition and CRM reactivation', 'Design support', 'Print and postage',
+      'Any additional mailers at a discounted £1 per DM'],
     price: '£24,000' },
   { title: 'Outra platform access', icon: ['meta', 'google'],
-    notes: ['Meta and Google audiences', 'For both prospecting and retargeting'],
-    price: null },
-  { title: 'Campaign strategy', icon: ['strategy'],
-    notes: ['Audience selection and performance analysis'],
-    price: null },
-  { title: 'Performance check-ins', icon: ['checkin'],
-    notes: ['Fortnightly with Charlie, our Head of Performance', 'For the first 3 months'],
+    notes: ['Meta and Google audiences', 'For both prospecting and retargeting',
+      'Support setting up value-based bidding on Meta', '£999 per month for 3 months'],
+    price: '£3,000' },
+  { title: 'Campaign strategy & performance', icon: ['strategy'],
+    notes: ['Campaign strategy, audience selection and performance analysis',
+      'Fortnightly check-ins with our Head of Performance and your account lead, to make sure you get the best out of Outra data'],
     price: null },
 ];
 // Brand marks from Simple Icons (CC0), in brand colour; the rest are line icons.
@@ -59,10 +62,10 @@ const STK_ICONS = {
   google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
   strategy: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
-  checkin: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
 };
-const STK_TOTALS = { value: '£39,500', price: '£29,500', saving: '£10,000' };
-const STK_ADDON = { lead: 'Need more reach?', text: 'Add another 10k mailers at any point during the campaign for an extra £10,000.' };
+// Value = the earlier £39,500 plus £3,000 of platform access.
+const STK_TOTALS = { value: '£42,500', price: '£29,500', saving: '£13,000' };
+const STK_OFFER_TERMS = ['Sign and pay up front by 18 December', 'Outra can then ingest your data and set you up for success'];
 
 const STK_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 
@@ -90,7 +93,7 @@ const STK_CSS = ''
   + '.stk-com-inner { max-width: 1000px; margin: 0 auto; }\n'
   + '.stk-com-intro { max-width: 680px; margin: -12px auto 32px; text-align: center; font-size: 17px; line-height: 1.55;'
   +   ' color: rgba(255, 255, 255, 0.78); }\n'
-  + '.stk-com-card { overflow: hidden; background: #fff; border-radius: 18px; padding: 8px 40px 0;'
+  + '.stk-com-card { overflow: hidden; background: #fff; border-radius: 18px; padding: 8px 40px 4px;'
   +   ' box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45); color: #14143c; }\n'
   + '.stk-com-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }\n'
   + '.stk-com-table th, .stk-com-table td { padding: 22px 0; vertical-align: top; text-align: left; }\n'
@@ -112,38 +115,40 @@ const STK_CSS = ''
   + '.stk-com-incl svg { width: 14px; height: 14px; fill: none; stroke: #3DB39E; stroke-width: 2.2;'
   +   ' stroke-linecap: round; stroke-linejoin: round; }\n'
   // Logo/icon tile beside each deliverable title. Brand marks keep their own
-  // colour; line icons are muted ink. A pair (Meta + Google) shares one tile.
+  // colour; line icons are muted ink. A pair (Meta, Google) stacks two tiles.
   + '.stk-com-title-in { display: flex; align-items: flex-start; gap: 12px; }\n'
   + '.stk-com-icon { flex: 0 0 34px; height: 34px; margin-top: -5px; display: flex; align-items: center; justify-content: center;'
-  +   ' gap: 3px; border-radius: 9px; background: rgba(20, 24, 60, 0.04); border: 1px solid rgba(20, 24, 60, 0.07);'
+  +   ' border-radius: 9px; background: rgba(20, 24, 60, 0.04); border: 1px solid rgba(20, 24, 60, 0.07);'
   +   ' color: rgba(20, 24, 60, 0.62); }\n'
   + '.stk-com-icon svg { width: 18px; height: 18px; }\n'
-  + '.stk-com-icon--pair svg { width: 13px; height: 13px; }\n'
-  // Totals: the full value, struck through, then the offer in its own box.
-  + '.stk-com-table tfoot td { padding: 20px 0 16px; font-size: 15px; line-height: 1.45; vertical-align: middle;'
+  + '.stk-com-icon-stack { flex: 0 0 34px; display: flex; flex-direction: column; gap: 6px; margin-top: -5px; }\n'
+  + '.stk-com-icon-stack .stk-com-icon { flex: 0 0 34px; margin-top: 0; }\n'
+  // Total value closes the itemised card as a plain sum of the deliverables.
+  + '.stk-com-table tfoot td { padding: 20px 0; font-size: 16px; line-height: 1.45; vertical-align: middle;'
   +   ' border-top: 1px solid rgba(20, 24, 60, 0.16); }\n'
-  + '.stk-com-value td { color: rgba(20, 24, 60, 0.6); font-weight: 600; }\n'
-  + '.stk-com-value .stk-com-num { font-size: 18px; text-decoration: line-through; text-decoration-color: rgba(20, 24, 60, 0.4); }\n'
-  // Year-end offer: dashed, coupon-like edge on a translucent beige surface.
-  + '.stk-com-offer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 0 24px;'
-  +   ' padding: 18px 22px; border: 1.5px dashed rgba(166, 128, 60, 0.45); border-radius: 14px;'
-  +   ' background: rgba(240, 226, 196, 0.38); }\n'
+  + '.stk-com-value td { font-weight: 800; color: #14143c; }\n'
+  + '.stk-com-value .stk-com-num { font-size: 20px; letter-spacing: -0.3px; }\n'
+  // Year-end offer: its own card under the itemised one, with a dashed,
+  // coupon-like edge on a beige surface. Terms on the left; on the right the
+  // total value struck through above the offer price and the saving.
+  + '.stk-com-offer { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 20px;'
+  +   ' padding: 26px 32px; border: 1.5px dashed rgba(166, 128, 60, 0.55); border-radius: 18px;'
+  +   ' background: rgba(255, 250, 235, 0.96); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45); color: #14143c; }\n'
   + '.stk-com-offer-tag { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px;'
   +   ' text-transform: uppercase; color: rgba(130, 96, 36, 0.85); }\n'
-  + '.stk-com-offer-label { font-size: 17px; font-weight: 800; color: #14143c; }\n'
-  + '.stk-com-offer-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }\n'
-  + '.stk-com-offer-save { display: inline-block; padding: 4px 11px; border-radius: 100px; font-size: 14px; font-weight: 700;'
-  +   ' background: rgba(61, 179, 158, 0.14); color: #2a8f7d; white-space: nowrap; }\n'
-  + '.stk-com-offer-price { font-size: 30px; font-weight: 800; letter-spacing: -0.6px; color: #14143c;'
-  +   ' font-variant-numeric: tabular-nums; }\n'
-  // Optional extra mailers: a quiet full-width strip closing the card.
-  + '.stk-com-addon { display: flex; align-items: center; gap: 14px; margin: 14px -40px 0; padding: 18px 40px;'
-  +   ' background: rgba(77, 97, 244, 0.05); border-top: 1px solid rgba(20, 24, 60, 0.08);'
+  + '.stk-com-offer-label { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.2px; }\n'
+  + '.stk-com-offer-terms { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px;'
   +   ' font-size: 15px; line-height: 1.5; color: rgba(20, 24, 60, 0.75); }\n'
-  + '.stk-com-addon strong { color: #14143c; font-weight: 700; }\n'
-  + '.stk-com-addon-icon { flex: 0 0 28px; height: 28px; border-radius: 50%; display: flex; align-items: center;'
-  +   ' justify-content: center; background: rgba(77, 97, 244, 0.12); color: var(--outra-blue); font-size: 18px;'
-  +   ' font-weight: 700; line-height: 1; }\n'
+  + '.stk-com-offer-terms li { display: flex; align-items: flex-start; gap: 8px; }\n'
+  + '.stk-com-offer-terms svg { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 3px; fill: none; stroke: #3DB39E;'
+  +   ' stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n'
+  + '.stk-com-offer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; text-align: right; }\n'
+  + '.stk-com-offer-was { font-size: 16px; font-weight: 600; color: rgba(20, 24, 60, 0.5); text-decoration: line-through;'
+  +   ' text-decoration-color: rgba(20, 24, 60, 0.4); font-variant-numeric: tabular-nums; }\n'
+  + '.stk-com-offer-price { font-size: 38px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.15;'
+  +   ' font-variant-numeric: tabular-nums; }\n'
+  + '.stk-com-offer-save { display: inline-block; margin-top: 6px; padding: 4px 11px; border-radius: 100px; font-size: 14px;'
+  +   ' font-weight: 700; background: rgba(61, 179, 158, 0.14); color: #2a8f7d; white-space: nowrap; }\n'
   // ── CRM enrichment (template g-firstparty) ──
   // Its four-column flow needs ~1,430px but only stacks below 1100px, so in
   // between it overflowed the page. Share the width from 1270px (tighter side
@@ -211,7 +216,6 @@ const STK_CSS = ''
   + '  .stk-aud-grid .card-wrapper.has-card-image { height: 290px; }\n'
   + '  .stk-com-intro { margin: -8px auto 24px; font-size: 15px; }\n'
   + '  .stk-com-card { padding: 0 18px; border-radius: 14px; }\n'
-  + '  .stk-com-addon { margin: 10px -18px 0; padding: 16px 18px; align-items: flex-start; font-size: 14px; }\n'
   // Each deliverable: title and price on one line, what's included beneath.
   + '  .stk-com-table thead { display: none; }\n'
   + '  .stk-com-table tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; }\n'
@@ -225,9 +229,9 @@ const STK_CSS = ''
   + '  .stk-com-table tbody td { border-top: 0; }\n'
   + '  .stk-com-table tfoot tr { align-items: center; border-top: 1px solid rgba(20, 24, 60, 0.16); }\n'
   + '  .stk-com-table tfoot td { padding: 16px 0 14px; border-top: 0; }\n'
-  + '  .stk-com-offer { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 16px; margin-bottom: 18px; }\n'
-  + '  .stk-com-offer-right { width: 100%; justify-content: space-between; }\n'
-  + '  .stk-com-offer-price { font-size: 26px; }\n'
+  + '  .stk-com-offer { flex-direction: column; align-items: stretch; gap: 16px; margin-top: 16px; padding: 20px 18px; border-radius: 14px; }\n'
+  + '  .stk-com-offer-right { align-items: flex-start; text-align: left; }\n'
+  + '  .stk-com-offer-price { font-size: 32px; }\n'
   + '}\n'
   + '</style>\n';
 
@@ -274,8 +278,8 @@ function stkPriceCell(price) {
 }
 
 function stkIconHtml(names) {
-  return '<span class="stk-com-icon' + (names.length > 1 ? ' stk-com-icon--pair' : '') + '">'
-    + names.map((n) => STK_ICONS[n]).join('') + '</span>';
+  const tiles = names.map((n) => '<span class="stk-com-icon">' + STK_ICONS[n] + '</span>').join('');
+  return names.length > 1 ? '<span class="stk-com-icon-stack">' + tiles + '</span>' : tiles;
 }
 
 // `cta` closes the section. id="stk-commercials" is where "Activate" lands.
@@ -297,15 +301,15 @@ function buildCommercialsSection(cta) {
     + '        <tfoot><tr class="stk-com-value"><td colspan="2">Total value</td>'
     +            '<td class="stk-com-num">' + STK_TOTALS.value + '</td></tr></tfoot>\n'
     + '      </table>\n'
-    + '      <div class="stk-com-offer">'
-    +        '<div><span class="stk-com-offer-tag">Year-end offer</span>'
-    +          '<span class="stk-com-offer-label">Commitment price</span></div>'
-    +        '<div class="stk-com-offer-right"><span class="stk-com-offer-save">Save ' + STK_TOTALS.saving + '</span>'
-    +          '<span class="stk-com-offer-price">' + STK_TOTALS.price + '</span></div>'
-    +      '</div>\n'
-    + '      <div class="stk-com-addon"><span class="stk-com-addon-icon" aria-hidden="true">+</span>'
-    +          '<span><strong>' + stkEscape(STK_ADDON.lead) + '</strong> ' + stkEscape(STK_ADDON.text) + '</span></div>\n'
     + '    </div>\n'
+    + '    <div class="stk-com-offer">'
+    +      '<div><span class="stk-com-offer-tag">Year-end offer</span>'
+    +        '<span class="stk-com-offer-label">Commitment price</span>'
+    +        '<ul class="stk-com-offer-terms">' + STK_OFFER_TERMS.map((t) => '<li>' + STK_CHECK + stkEscape(t) + '</li>').join('') + '</ul></div>'
+    +      '<div class="stk-com-offer-right"><span class="stk-com-offer-was">' + STK_TOTALS.value + '</span>'
+    +        '<span class="stk-com-offer-price">' + STK_TOTALS.price + '</span>'
+    +        '<span class="stk-com-offer-save">Save ' + STK_TOTALS.saving + '</span></div>'
+    +    '</div>\n'
     + '  </div>\n'
     + (cta || '')
     + '</section>\n';
