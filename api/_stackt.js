@@ -65,7 +65,7 @@ const STK_ICONS = {
 };
 // Value = the earlier £39,500 plus £3,000 of platform access.
 const STK_TOTALS = { value: '£42,500', price: '£29,500', saving: '£13,000' };
-const STK_OFFER_TERMS = ['Sign and pay up front by 18 December', 'Outra can then ingest your data and set you up for success'];
+const STK_OFFER_TERMS = ['Sign and pay up front by 18th December 2026','Outra can then ingest your data and set you up for success'];
 
 const STK_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 
@@ -129,14 +129,16 @@ const STK_CSS = ''
   + '.stk-com-value td { font-weight: 800; color: #14143c; }\n'
   + '.stk-com-value .stk-com-num { font-size: 20px; letter-spacing: -0.3px; }\n'
   // Year-end offer: its own card under the itemised one, with a dashed,
-  // coupon-like edge on a beige surface. Terms on the left; on the right the
-  // total value struck through above the offer price and the saving.
-  + '.stk-com-offer { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 20px;'
-  +   ' padding: 26px 32px; border: 1.5px dashed rgba(166, 128, 60, 0.55); border-radius: 18px;'
-  +   ' background: rgba(255, 250, 235, 0.96); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45); color: #14143c; }\n'
-  + '.stk-com-offer-tag { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px;'
-  +   ' text-transform: uppercase; color: rgba(130, 96, 36, 0.85); }\n'
-  + '.stk-com-offer-label { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.2px; }\n'
+  // coupon-like edge on a beige surface. Title and terms on the left; on the
+  // right, at every width, the total value struck through above the offer
+  // price and the saving.
+  + '.stk-com-offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr;'
+  +   ' column-gap: 32px; margin-top: 20px; padding: 26px 32px; border: 1.5px dashed rgba(166, 128, 60, 0.55);'
+  +   ' border-radius: 18px; background: rgba(255, 250, 235, 0.96); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45);'
+  +   ' color: #14143c; }\n'
+  + '.stk-com-offer-label { grid-column: 1; grid-row: 1; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }\n'
+  + '.stk-com-offer-terms { grid-column: 1; grid-row: 2; }\n'
+  + '.stk-com-offer-right { grid-column: 2; grid-row: 1 / span 2; align-self: center; }\n'
   + '.stk-com-offer-terms { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px;'
   +   ' font-size: 15px; line-height: 1.5; color: rgba(20, 24, 60, 0.75); }\n'
   + '.stk-com-offer-terms li { display: flex; align-items: flex-start; gap: 8px; }\n'
@@ -229,9 +231,20 @@ const STK_CSS = ''
   + '  .stk-com-table tbody td { border-top: 0; }\n'
   + '  .stk-com-table tfoot tr { align-items: center; border-top: 1px solid rgba(20, 24, 60, 0.16); }\n'
   + '  .stk-com-table tfoot td { padding: 16px 0 14px; border-top: 0; }\n'
-  + '  .stk-com-offer { flex-direction: column; align-items: stretch; gap: 16px; margin-top: 16px; padding: 20px 18px; border-radius: 14px; }\n'
-  + '  .stk-com-offer-right { align-items: flex-start; text-align: left; }\n'
-  + '  .stk-com-offer-price { font-size: 32px; }\n'
+  // Narrow: title left with the pricing beside it, terms full width beneath.
+  + '  .stk-com-offer { column-gap: 14px; margin-top: 16px; padding: 20px 18px; border-radius: 14px; }\n'
+  + '  .stk-com-offer-label { font-size: 19px; align-self: center; }\n'
+  + '  .stk-com-offer-right { grid-row: 1; }\n'
+  + '  .stk-com-offer-terms { grid-column: 1 / -1; margin-top: 14px; font-size: 14px; }\n'
+  + '  .stk-com-offer-price { font-size: 28px; }\n'
+  + '}\n'
+  // Phones: the map's own caption ("Illustrative household volumes") shows
+  // under the frame here, so the pill would only crowd the small map.
+  + '@media (max-width: 540px) {\n'
+  + '  .stk-map-label { display: none; }\n'
+  // The template gives the CRM column a 360px floor, which pushes it past the
+  // screen edge on phones narrower than ~390px.
+  + '  #csfColEnrich { min-width: 0; }\n'
   + '}\n'
   + '</style>\n';
 
@@ -303,9 +316,8 @@ function buildCommercialsSection(cta) {
     + '      </table>\n'
     + '    </div>\n'
     + '    <div class="stk-com-offer">'
-    +      '<div><span class="stk-com-offer-tag">Year-end offer</span>'
-    +        '<span class="stk-com-offer-label">Commitment price</span>'
-    +        '<ul class="stk-com-offer-terms">' + STK_OFFER_TERMS.map((t) => '<li>' + STK_CHECK + stkEscape(t) + '</li>').join('') + '</ul></div>'
+    +      '<span class="stk-com-offer-label">Bespoke year-end offer</span>'
+    +      '<ul class="stk-com-offer-terms">' + STK_OFFER_TERMS.map((t) => '<li>' + STK_CHECK + stkEscape(t) + '</li>').join('') + '</ul>'
     +      '<div class="stk-com-offer-right"><span class="stk-com-offer-was">' + STK_TOTALS.value + '</span>'
     +        '<span class="stk-com-offer-price">' + STK_TOTALS.price + '</span>'
     +        '<span class="stk-com-offer-save">Save ' + STK_TOTALS.saving + '</span></div>'
