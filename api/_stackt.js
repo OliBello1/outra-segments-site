@@ -53,7 +53,7 @@ const STK_DELIVERABLES = [
   { title: 'Campaign strategy & performance', icon: 'strategy',
     notes: ['Strategy across CRM, direct mail and Meta and Google',
       'Audience selection and performance analysis',
-      'Fortnightly check-ins with our Head of Performance and your account lead, to make sure you get the best out of Outra data'],
+      'Fortnightly check-ins with our Head of Performance and Outra account lead, to make sure you get the best out of Outra data'],
     price: null },
 ];
 // HubSpot's mark from Simple Icons (CC0), in brand colour; the rest are line icons.
