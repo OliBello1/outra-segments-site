@@ -87,9 +87,9 @@ Format: `LINE  kind  name`
     18  data   STK_AUDIENCES
     28  data   STK_CATS
     37  data   STK_DELIVERABLES
-    60  data   STK_ICONS
-    68  data   STK_TOTALS
-    70  data   STK_OFFER_TERMS
+    61  data   STK_ICONS
+    69  data   STK_TOTALS
+    71  data   STK_OFFER_TERMS
     79  fn     stkEscape
    258  fn     stkCardHtml
    282  fn     buildAudiencesSection

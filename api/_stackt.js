@@ -51,7 +51,8 @@ const STK_DELIVERABLES = [
       'Support setting up value-based bidding on Meta', '£999 per month for 3 months'],
     price: '£3,000' },
   { title: 'Campaign strategy & performance', icon: 'strategy',
-    notes: ['Campaign strategy, audience selection and performance analysis',
+    notes: ['Strategy across CRM, direct mail and Meta and Google',
+      'Audience selection and performance analysis',
       'Fortnightly check-ins with our Head of Performance and your account lead, to make sure you get the best out of Outra data'],
     price: null },
 ];
@@ -69,9 +70,8 @@ const STK_TOTALS = { value: '£42,000', price: '£29,500', saving: '£12,500' };
 // Offer terms, read as a timeline.
 const STK_OFFER_TERMS = [
   'Sign and pay up front by 18th December 2026',
-  'Outra aims to ingest your HubSpot data before Christmas',
-  'Working session before Christmas or in the first week back in January, to kick off a hyper-targeted strategy',
-  'Capture demand from the end of January onwards',
+  'Target: Stackt’s HubSpot profiles ingested before Christmas',
+  'Working session before Christmas or in the first week back in January to kick off a hyper-targeted strategy, capturing demand from the end of January onwards',
 ];
 
 const STK_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
