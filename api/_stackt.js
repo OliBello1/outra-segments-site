@@ -145,8 +145,13 @@ const STK_CSS = ''
   + '.stk-osm-tiles { filter: grayscale(1) brightness(1.06) contrast(0.82); }\n'
   + '#stkCrmMap .leaflet-control-attribution { font-size: 9px; line-height: 1.4; padding: 0 4px; background: rgba(255, 255, 255, 0.7); }\n'
   + '#stkCrmMap .leaflet-control-attribution a { color: rgba(20, 24, 60, 0.55); }\n'
-  // Hero dashboard map: a quiet "Illustrative data" tag in its corner.
-  + '.stk-map-label { position: absolute; right: 12px; bottom: 12px; z-index: 6; padding: 4px 10px; border-radius: 100px;'
+  // Mailer caption: keep it in the gap left of the front card, wrapping
+  // rather than running underneath it.
+  + '.dm-mailer .dm-caption { max-width: 36%; text-align: left; line-height: 1.45; }\n'
+  // Hero dashboard map: a quiet "Illustrative data" tag at the top right of
+  // the map, clear of the recording's own panels (its bottom corners carry the
+  // legend and the property count).
+  + '.stk-map-label { position: absolute; right: 12px; top: 14%; z-index: 6; padding: 4px 10px; border-radius: 100px;'
   +   ' background: rgba(255, 255, 255, 0.88); box-shadow: 0 1px 4px rgba(20, 24, 60, 0.1); font-size: 11px; font-weight: 600;'
   +   ' letter-spacing: 0.2px; color: rgba(20, 24, 60, 0.6); pointer-events: none; }\n'
   // Headline: the gradient line is display:block at line-height 1.1, so

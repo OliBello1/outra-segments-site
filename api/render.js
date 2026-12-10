@@ -141,6 +141,10 @@ SLUG_ALIASES.stackt = {
       headline: ['Precision targeting', 'across HubSpot, Direct Mail and Performance Marketing.'],
       desc: '',
       cta: false,
+      mailerCaption: 'Example Nov 2026 campaign',
+      // Middle card: multichannel activation rather than direct mail alone.
+      benefits: { 1: { icon: '\u{1F4E3}', title: 'Activate everywhere',
+        text: 'Reach the same hyper-targeted audience across direct mail, paid social and your CRM.' } },
     })),
 };
 

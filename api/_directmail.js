@@ -145,6 +145,8 @@ const DM_CALENDLY_JS = ''
 // headline: [first line, gradient second line] (plain text).
 // desc: replaces the paragraph under the headline (plain text); '' drops it.
 // cta: false drops the "Book a call" button (and the Calendly script).
+// mailerCaption: replaces "Nov 2026 Campaign" under the mailers (plain text).
+// benefits: { index: { icon, title, text } } replaces individual benefit cards.
 function buildDirectMailSection(opts) {
   const o = opts || {};
   const assetBase = o.assetBase || '/signature-segments/';
@@ -156,7 +158,7 @@ function buildDirectMailSection(opts) {
     ? dmEscape(o.headline[0]) + ' <span class="gradient">' + dmEscape(o.headline[1]) + '</span>'
     : 'Precision targeting meets <span class="gradient">direct&nbsp;mail excellence.</span>';
   const desc = o.desc !== undefined ? dmEscape(o.desc) : 'Outra identifies the households most likely to buy. Zap Post brings your brand to their doorstep with beautifully produced direct mail. Together, we help you reach the right homes with something worth opening.';
-  const benefits = DM_BENEFITS.map((b) => ''
+  const benefits = DM_BENEFITS.map((b, i) => (o.benefits && o.benefits[i]) || b).map((b) => ''
     + '<div class="dm-benefit">'
     +   '<h3 class="dm-benefit-title"><span class="dm-benefit-icon" aria-hidden="true">' + b.icon + '</span>' + dmEscape(b.title) + '</h3>'
     +   '<p class="dm-benefit-text">' + dmEscape(b.text) + '</p>'
@@ -179,7 +181,7 @@ function buildDirectMailSection(opts) {
     +                ' alt="Bed Kingdom mailer: Let them jump">\n'
     + '            <img class="dm-mailer-front" src="' + assetBase + 'dm-mailer-bk-sofa.jpg" width="1000" height="713" decoding="async"'
     +                ' alt="Bed Kingdom mailer: Live on it properly">\n'
-    + '            <figcaption class="dm-caption">Nov 2026 Campaign</figcaption>\n'
+    + '            <figcaption class="dm-caption">' + dmEscape(o.mailerCaption || 'Nov 2026 Campaign') + '</figcaption>\n'
     + '          </figure>\n'
     + '          <div class="dm-benefits">' + benefits + '</div>\n'
     + '        </div>\n'

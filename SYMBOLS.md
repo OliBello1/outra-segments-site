@@ -11,16 +11,16 @@ shared files. Find the symbol here first, then `Read` with a narrow
 
 Format: `LINE  kind  name`
 
-## api/_directmail.js (231 lines, 7 symbols)
+## api/_directmail.js (233 lines, 7 symbols)
 
 ```
     28  fn     dmEscape
     34  fn     dmCtaHtml
     47  data   DM_BENEFITS
-   148  fn     buildDirectMailSection
-   208  fn     buildAudienceCta
-   213  fn     buildPricingCta
-   220  fn     replaceHouseholdSection
+   150  fn     buildDirectMailSection
+   210  fn     buildAudienceCta
+   215  fn     buildPricingCta
+   222  fn     replaceHouseholdSection
 ```
 
 ## api/_render-helper.js (4108 lines, 53 symbols)
@@ -81,7 +81,7 @@ Format: `LINE  kind  name`
   4107  exp    module.exports
 ```
 
-## api/_stackt.js (383 lines, 16 symbols)
+## api/_stackt.js (388 lines, 16 symbols)
 
 ```
     18  data   STK_AUDIENCES
@@ -90,16 +90,16 @@ Format: `LINE  kind  name`
     49  data   STK_TOTALS
     50  data   STK_ADDON
     54  fn     stkEscape
-   198  fn     stkCardHtml
-   222  fn     buildAudiencesSection
-   233  fn     stkPriceCell
-   239  fn     stkTotalRow
-   245  fn     buildCommercialsSection
-   281  data   STK_MAP_CENTER
-   286  fn     stkCrmMap
-   354  fn     buildCrmMapScript
-   361  fn     stkReplaceSection
-   369  fn     applyStacktSections
+   203  fn     stkCardHtml
+   227  fn     buildAudiencesSection
+   238  fn     stkPriceCell
+   244  fn     stkTotalRow
+   250  fn     buildCommercialsSection
+   286  data   STK_MAP_CENTER
+   291  fn     stkCrmMap
+   359  fn     buildCrmMapScript
+   366  fn     stkReplaceSection
+   374  fn     applyStacktSections
 ```
 
 ## api/microsite-auth.js (329 lines, 15 symbols)
@@ -136,18 +136,18 @@ Format: `LINE  kind  name`
     22  exp    module.exports
 ```
 
-## api/render.js (407 lines, 9 symbols)
+## api/render.js (411 lines, 9 symbols)
 
 ```
     31  data   SLUG_ALIASES
    108  data   FIRST_PARTY_FIELDS
-   147  fn     applyAlias
-   178  fn     moveSectionBefore
-   186  fn     airtableGet
-   221  fn     escapeHtml
-   233  fn     renderGate
-   304  fn     renderNotFound
-   313  exp    module.exports
+   151  fn     applyAlias
+   182  fn     moveSectionBefore
+   190  fn     airtableGet
+   225  fn     escapeHtml
+   237  fn     renderGate
+   308  fn     renderNotFound
+   317  exp    module.exports
 ```
 
 ## builder-template-proposal.html (13276 lines)
@@ -1125,88 +1125,88 @@ Format: `LINE  kind  name`
   8396  @medi  @media (prefers-reduced-motion: reduce)
 ```
 
-## builder-template.html (12706 lines)
+## builder-template.html (12715 lines)
 
 **Block structure** (6)
 
 ```
     20  script (inline, src=https://unpkg.com/leaflet@1.9.4/dist/leaflet.js)
-    21  style  lines 21-8063 (8043 lines)
-  8768  script lines 8768-8882 (115 lines)
-  9057  script lines 9057-12299 (3243 lines)
- 12301  script lines 12301-12434 (134 lines)
- 12457  script lines 12457-12702 (246 lines)
+    21  style  lines 21-8067 (8047 lines)
+  8772  script lines 8772-8886 (115 lines)
+  9061  script lines 9061-12308 (3248 lines)
+ 12310  script lines 12310-12443 (134 lines)
+ 12466  script lines 12466-12711 (246 lines)
 ```
 
 **Markup landmarks (ids)** (66)
 
 ```
-  8110  video  #heroVideo
-  8137  secti  #maxiSearchSection
-  8147  div    #catGuideGrid
-  8200  svg    #mobilePulseOverlay
-  8202  div    #subgroupConnector
-  8204  div    #subgroupRow
-  8205  svg    #subgroupOverlaySvg
-  8207  div    #groupCardConnector
-  8208  div    #groupCardRow
-  8209  div    #combineHint
-  8216  secti  #lifestage
-  8217  div    #lifestageGrid
-  8221  secti  #homemovers
-  8222  div    #homemoversGrid
-  8226  secti  #household
-  8227  div    #householdGrid
-  8231  secti  #purchasing
-  8232  div    #purchasingGrid
-  8236  secti  #lifestyle
-  8237  div    #lifestyleGrid
-  8242  secti  #propattr
-  8243  div    #propattrGrid
-  8256  secti  #channels
-  8270  secti  #closedLoop
-  8295  linea  #clInfGrad
-  8300  radia  #clInfHalo
-  8308  path   #clInfPath
-  8362  secti  #custSeg
-  8374  div    #csfCol1
-  8392  div    #csfColEnrich
-  8394  div    #csfProfile
-  8406  div    #csfStateBadge
-  8441  div    #csfCol2
-  8446  div    #csfRfv
-  8489  div    #csfSegBars
-  8512  div    #csfColActivate
-  8519  div    #csfMap
-  8689  span   #bglDmSliderSizeVal
-  8691  input  #bglDmSlider
-  8711  span   #bglDmSliderTotal
-  8725  span   #bglEnrichSliderSizeVal
-  8727  input  #bglEnrichSlider
-  8743  span   #bglEnrichSliderTotal
-  8748  div    #bglCombinedCallout
-  8760  div    #bglCombinedSavings
-  8904  secti  #cta-section
-  8912  div    #wizardProgress
-  8924  form   #ctaForm
-  8930  input  #ctaEmail
-  8932  butto  #wizNext1
-  8946  butto  #wizForkDetails
-  8961  div    #audiencePills
-  9000  texta  #ctaBespoke
-  9012  div    #channelPills
-  9033  texta  #ctaMessage
-  9036  butto  #ctaSubmitBtn
-  9042  div    #ctaSuccess
- 12437  butto  #presentToggle
- 12441  div    #presentMenu
- 12442  butto  #presentFromStart
- 12446  butto  #presentFromHere
- 12451  div    #presentChrome
- 12452  butto  #presentPrev
- 12453  div    #presentCounter
- 12454  butto  #presentNext
- 12455  butto  #presentExit
+  8114  video  #heroVideo
+  8141  secti  #maxiSearchSection
+  8151  div    #catGuideGrid
+  8204  svg    #mobilePulseOverlay
+  8206  div    #subgroupConnector
+  8208  div    #subgroupRow
+  8209  svg    #subgroupOverlaySvg
+  8211  div    #groupCardConnector
+  8212  div    #groupCardRow
+  8213  div    #combineHint
+  8220  secti  #lifestage
+  8221  div    #lifestageGrid
+  8225  secti  #homemovers
+  8226  div    #homemoversGrid
+  8230  secti  #household
+  8231  div    #householdGrid
+  8235  secti  #purchasing
+  8236  div    #purchasingGrid
+  8240  secti  #lifestyle
+  8241  div    #lifestyleGrid
+  8246  secti  #propattr
+  8247  div    #propattrGrid
+  8260  secti  #channels
+  8274  secti  #closedLoop
+  8299  linea  #clInfGrad
+  8304  radia  #clInfHalo
+  8312  path   #clInfPath
+  8366  secti  #custSeg
+  8378  div    #csfCol1
+  8396  div    #csfColEnrich
+  8398  div    #csfProfile
+  8410  div    #csfStateBadge
+  8445  div    #csfCol2
+  8450  div    #csfRfv
+  8493  div    #csfSegBars
+  8516  div    #csfColActivate
+  8523  div    #csfMap
+  8693  span   #bglDmSliderSizeVal
+  8695  input  #bglDmSlider
+  8715  span   #bglDmSliderTotal
+  8729  span   #bglEnrichSliderSizeVal
+  8731  input  #bglEnrichSlider
+  8747  span   #bglEnrichSliderTotal
+  8752  div    #bglCombinedCallout
+  8764  div    #bglCombinedSavings
+  8908  secti  #cta-section
+  8916  div    #wizardProgress
+  8928  form   #ctaForm
+  8934  input  #ctaEmail
+  8936  butto  #wizNext1
+  8950  butto  #wizForkDetails
+  8965  div    #audiencePills
+  9004  texta  #ctaBespoke
+  9016  div    #channelPills
+  9037  texta  #ctaMessage
+  9040  butto  #ctaSubmitBtn
+  9046  div    #ctaSuccess
+ 12446  butto  #presentToggle
+ 12450  div    #presentMenu
+ 12451  butto  #presentFromStart
+ 12455  butto  #presentFromHere
+ 12460  div    #presentChrome
+ 12461  butto  #presentPrev
+ 12462  div    #presentCounter
+ 12463  butto  #presentNext
+ 12464  butto  #presentExit
 ```
 
 **CSS rules (top-level selectors)** (844)
@@ -1680,380 +1680,380 @@ Format: `LINE  kind  name`
   4682  @keyf  @keyframes csf-pulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -70; } }
   4684  css    .csf-col
   4721  css    .csf-score-map
-  4737  css    .csf-rfv-pill.rfv-active
-  4801  css    #csfColEnrich .csf-profile
-  4805  css    .csf-profile
-  4820  css    .csf-profile-stats
-  4832  css    .csf-profile.is-enriched .csf-profile-stats
-  4837  css    .csf-profile-stat
-  4841  css    .csf-profile-stat-num
-  4852  css    .csf-profile-stat-label
-  4860  css    .csf-profile-head
-  4868  css    .csf-profile-head-meta
-  4875  css    .csf-state-badge
-  4893  css    .csf-state-badge-toggle
-  4906  css    .csf-state-badge-thumb
-  4922  css    .csf-state-badge-opt
-  4935  css    .csf-profile.is-enriched .csf-state-badge-thumb
-  4943  css    .csf-state-badge-dot
-  4950  css    .csf-profile.is-enriched .csf-state-badge
-  4955  css    .csf-profile.is-enriched .csf-state-badge-dot
-  4961  @keyf  @keyframes csfBadgeDot
-  4965  css    .csf-profile-avatar-wrap
-  4969  css    .csf-profile-avatar
-  4978  css    .csf-profile-avatar img
-  4981  css    .csf-profile-vip
-  4991  css    .csf-profile-name
-  4995  css    .csf-profile-id
-  4999  css    .csf-profile-block
-  5004  css    .csf-profile-block-head
-  5010  css    .csf-profile-block-title
-  5013  css    .csf-profile-block-action
-  5020  css    .csf-profile-list
-  5023  css    .csf-profile-row
-  5031  css    .csf-profile-row .csf-pr-label
-  5040  css    .csf-profile-row .csf-pr-val
-  5048  css    .csf-profile-enriched .csf-profile-row .csf-pr-label
-  5052  css    .csf-profile-enriched .csf-profile-row .csf-pr-label::before
-  5060  css    .csf-profile-enriched .csf-profile-row .csf-pr-val
-  5064  css    .csf-profile-enriched .csf-profile-row
-  5072  css    .csf-profile.is-enriched .csf-profile-enriched .csf-profile-row
-  5084  css    .csf-profile-enriched
-  5088  @medi  @media (prefers-reduced-motion: reduce)
-  5096  @medi  @media (max-width: 1100px)
-  5123  @medi  @media (max-width: 768px)
-  5132  @medi  @media (max-width: 500px)
-  5142  css    .propensity-section
-  5151  css    .propensity-inner
-  5161  css    .propensity-header
-  5166  css    .propensity-eyebrow
-  5174  css    .propensity-headline
-  5184  css    .propensity-headline .gradient
-  5190  css    .propensity-desc
-  5201  css    .propensity-body
-  5208  css    .propensity-left
-  5214  css    .propensity-stats
-  5225  css    .propensity-stat
-  5232  css    .propensity-stat + .propensity-stat
-  5237  css    .propensity-stat-arrow
-  5244  css    .propensity-stat-value
-  5256  css    .propensity-stat-asterisk
-  5264  css    .propensity-stat-label
-  5272  css    .propensity-caveat
-  5286  css    .propensity-caveat-inline
-  5294  css    .propensity-caveat-inline span
-  5303  css    .propensity-aud-label
-  5314  css    .propensity-aud-label-stats
-  5317  css    .propensity-auds
-  5323  css    .propensity-aud
-  5330  css    .propensity-aud img
-  5338  css    .propensity-aud-name
-  5345  @medi  @media (max-width: 700px)
-  5353  css    .propensity-quotes
-  5359  css    .propensity-quote
-  5377  css    .propensity-quote::before
-  5392  css    .propensity-quote::after
-  5404  @medi  @media (max-width: 980px)
-  5409  css    .propensity-visual
-  5420  css    .propensity-video-frame
-  5430  css    .propensity-video-frame video
-  5448  css    .propensity-video-poster
-  5466  css    .propensity-video-logo
-  5477  @medi  @media (max-width: 980px)
-  5576  @medi  @media (max-width: 540px)
-  5597  css    .mf-team
-  5603  css    .mf-team-title
-  5611  css    .mf-team-sub
-  5622  css    .mf-team-grid
-  5629  @medi  @media (max-width: 1200px)
-  5635  @medi  @media (max-width: 700px)
-  5642  css    .mf-team-card
-  5655  css    .mf-team-card:hover
-  5659  css    .mf-team-photo
-  5669  css    .mf-team-photo::after
-  5677  css    .mf-team-photo img
-  5683  css    .mf-team-name
-  5691  css    .mf-team-role
-  5702  css    .mf-team-email
-  5723  css    .mf-team-email:hover
-  5728  css    .mf-team-email::before
-  5742  css    .mf-team-pills
-  5751  css    .mf-team-pills .mf-team-email
-  5762  css    .mf-team-li
-  5787  css    .mf-team-li-icon
-  5798  css    .mf-team-li-icon::before
-  5808  css    .mf-team-li:hover
-  5814  css    .mf-team-cta-wrap
-  5819  css    .mf-team-cta
-  5834  css    .mf-team-cta:hover
-  5839  @medi  @media (max-width: 1200px)
-  5852  @medi  @media (max-width: 900px)
-  5863  css    .mf-cs
-  5868  css    .mf-cs-inner
-  5872  css    .mf-cs-title
-  5880  css    .mf-cs-title .gradient
-  5886  css    .mf-cs-grid
-  5891  css    .mf-cs-card
-  5906  css    .mf-cs-card-text
-  5915  css    .mf-cs-card-stat
-  5922  css    .mf-cs-card-headline
-  5928  css    .mf-cs-card-body
-  5934  @medi  @media (max-width: 1200px)
-  5948  @medi  @media (max-width: 700px)
-  5961  css    .reveal
-  5967  css    .reveal.reveal-in
-  5975  css    .reveal-stagger > *
-  5990  css    .propensity-quote, .mf-cs-card, .mf-team-card
-  5993  css    .propensity-quote:hover
-  5997  css    .mf-cs-card:hover
-  6001  css    .mf-team-card:hover .mf-team-photo
-  6004  css    .mf-team-photo
-  6010  @medi  @media (prefers-reduced-motion: reduce)
-  6028  css    .aji-case-section
-  6032  css    .aji-case-inner
-  6038  css    .aji-case-header
-  6042  css    .aji-case-heading
-  6050  css    .aji-case-subhead
-  6060  css    .aji-case-subhead::before
-  6072  css    .aji-case-subhead span
-  6083  css    .aji-case-eyebrow
-  6094  css    .aji-case-eyebrow-dot
-  6101  css    .aji-case-eyebrow-logo
-  6109  css    .aji-case-body-compact
-  6116  css    .aji-case-copy-col
-  6123  css    .aji-case-heading-compact
-  6131  css    .aji-case-heading-grad
-  6137  css    .aji-case-subhead-compact
-  6152  css    .aji-case-challenge-card
-  6160  css    .aji-case-challenge-card:hover
-  6164  css    .aji-case-challenge-title
-  6171  css    .aji-case-challenge-body-compact
-  6179  css    .aji-case-results-grid
-  6184  css    .aji-case-result-box
-  6192  css    .aji-case-result-box:hover
-  6196  css    .aji-case-result-box.is-hnw
-  6200  css    .aji-case-result-box.is-uhnw
-  6204  css    .aji-case-result-label
-  6212  css    .aji-case-result-box.is-uhnw .aji-case-result-label
-  6215  css    .aji-case-stat-pills
-  6220  css    .aji-case-stat-pill
-  6234  css    .aji-case-interior-col
-  6239  css    .aji-case-interior-photo
-  6250  css    .aji-case-interior-photo:hover
-  6254  css    .aji-case-interior-photo img
-  6264  css    .aji-case-interior-overlay
-  6271  css    .aji-case-interior-brand
-  6277  css    .aji-case-interior-sector
-  6285  css    .aji-case-quote-band-compact
-  6297  css    .aji-case-quote-band-compact:hover
-  6301  css    .aji-case-quote-avatar-sm
-  6309  css    .aji-case-quote-avatar-sm img
-  6316  css    .aji-case-quote-text-sm
-  6323  css    .aji-case-quote-band-compact .aji-case-quote-attrib
-  6331  @medi  @media (max-width: 900px)
-  6344  css    .prop-commercials
-  6349  css    .prop-commercials-inner
-  6357  css    .prop-commercials:has(.prop-commercials-inner.one-fold)
-  6365  css    .prop-commercials-title
-  6371  css    .prop-commercials-sub
-  6378  css    .prop-pricing-grid
-  6391  @medi  @media (max-width: 1100px)
-  6394  @medi  @media (max-width: 720px)
-  6404  css    .bgl-card-header
-  6411  css    .bgl-card-header .prop-refresh-pill
-  6415  css    .bgl-card-header-solo
-  6421  css    .bgl-refresh-note
-  6435  css    .bgl-refresh-note-dot
-  6445  css    .bgl-combined-body
-  6451  css    .bgl-combined-body-terms
-  6456  css    .bgl-card-tag
-  6471  css    .bgl-card-tag-bright
-  6482  css    .bgl-activation-tiles
-  6487  css    .bgl-activation-tile-wrap
-  6493  css    .bgl-activation-tile-card
-  6511  css    .bgl-activation-tile-card:hover
-  6515  css    .bgl-activation-tile-card img
-  6530  css    .bgl-activation-tile-status
-  6543  css    .bgl-activation-tile-status::before
-  6550  css    .bgl-activation-tile-status.is-available
-  6555  css    .bgl-activation-tile-status.is-available::before
-  6559  css    .bgl-activation-tile-status.is-coming
-  6564  css    .bgl-activation-tile-status.is-coming::before
-  6568  @keyf  @keyframes bglStatusPulseGreen
-  6573  @keyf  @keyframes bglStatusPulseAmber
-  6578  @medi  @media (max-width: 480px)
-  6582  css    .prop-pricing-card
-  6603  css    .prop-pricing-card.unlimited
-  6612  css    .prop-pricing-card.unlimited:hover
-  6616  css    .prop-pricing-card.unlimited.is-better-value
-  6621  @keyf  @keyframes propUnlimitedPulse
-  6631  @medi  @media (prefers-reduced-motion: reduce)
-  6636  css    .prop-refresh-pill
-  6651  css    .prop-refresh-pill .prop-refresh-dot
-  6658  css    .prop-refresh-pill-bright
-  6663  css    .prop-refresh-pill-bright .prop-refresh-dot
-  6667  css    .prop-pricing-card-name
-  6680  css    .prop-card-volume
-  6694  css    .prop-card-volume-dot
-  6701  css    .prop-pricing-card-headline
-  6711  css    .prop-pricing-card-headline:empty
-  6717  css    .prop-slider-row
-  6723  css    .prop-slider-sites-num
-  6729  css    .prop-slider-sites-label
-  6734  css    .prop-slider
-  6744  css    .prop-slider::-webkit-slider-thumb
-  6755  css    .prop-slider::-moz-range-thumb
-  6763  css    .prop-slider-ticks
-  6772  css    .prop-slider-ticks > span
-  6778  css    .prop-slider-ticks > span:first-child
-  6781  css    .prop-slider-ticks > span:last-child
-  6784  css    .prop-price-display
-  6791  css    .prop-price-num
-  6797  css    .prop-price-period
-  6802  css    .prop-price-old
-  6809  css    .prop-price-meta
-  6815  css    .prop-pricing-features
-  6820  css    .prop-pricing-features li
-  6828  css    .prop-pricing-features li:last-child
-  6831  css    .prop-pricing-features li::before
-  6844  css    .prop-features-note
-  6854  css    .prop-outcome-statement
-  6865  css    .prop-steps
-  6870  css    .prop-step
-  6874  css    .prop-step-num
-  6889  css    .prop-step-title
-  6896  css    .prop-step-body
-  6902  @medi  @media (max-width: 700px)
-  6913  css    .prop-steps-slider
-  6922  css    .prop-steps-slider-left .prop-steps
-  6928  css    .prop-steps-slider-left .prop-step
-  6944  css    .prop-step-icon
-  6954  css    .prop-step-icon svg
-  6967  css    .prop-steps-slider-right .bns-widget
-  6976  css    .prop-steps-slider-right .bns-roi-outputs
-  6985  @medi  @media (max-width: 980px)
-  6991  css    .prop-added-value
-  7007  css    .prop-added-value-tag
-  7024  @medi  @media (max-width: 700px)
-  7032  css    .prop-added-value-title
-  7039  css    .prop-added-value-sub
-  7045  css    .prop-added-value-list
-  7050  css    .prop-added-value-list li
-  7059  css    .prop-added-value-list li::before
-  7072  css    .prop-added-value-logos
-  7079  css    .prop-added-value-logos img
-  7088  css    .prop-tier-table
-  7095  css    .prop-tier-row
-  7101  css    .prop-tier-row.active
-  7109  css    .prop-savings-badge
-  7128  css    .prop-savings-badge strong
-  7132  @medi  @media (max-width: 520px)
-  7141  css    .prop-commercials-footnote
-  7149  css    .prop-crossover-hint-title
-  7159  css    .prop-crossover-hint-title::before
-  7168  css    .prop-crossover-hint-body strong
-  7176  css    .prop-cpa-callout
-  7191  css    .prop-cpa-headline
-  7197  css    .prop-cpa-headline strong
-  7205  css    .prop-cpa-sub
-  7211  css    .prop-cpa-callout-light
-  7221  css    .prop-card-bottom
-  7228  css    .prop-card-channels
-  7233  css    .prop-card-channels-light
-  7236  css    .prop-card-channels-label
-  7244  css    .prop-card-channels-light .prop-card-channels-label
-  7249  css    .prop-card-channels-logos
-  7256  css    .prop-card-channels-logos img
-  7273  css    .prop-card-hero-row
-  7279  css    .prop-card-hero-statement
-  7283  css    .prop-card-hero-price
-  7291  css    .prop-card-hero-volume-text
-  7299  css    .prop-card-hero-cadence
-  7309  css    .prop-tiers
-  7314  css    .prop-tier-box
-  7326  css    .prop-tier-label
-  7334  css    .prop-tier-volume
-  7341  css    .prop-tier-price
-  7346  @medi  @media (max-width: 700px)
-  7358  css    .bns-widget
-  7382  css    .bns-left
-  7393  css    .bns-right
-  7398  css    .bns-readouts
-  7402  css    .bns-readout
-  7410  css    .bns-readout-price
-  7416  css    .bns-readout-label
-  7424  css    .bns-readout-value
-  7432  css    .bns-readout-sub
-  7442  css    .bns-eff
-  7455  css    .bns-price-min
-  7465  css    .bns-slider-head
-  7476  css    .bns-slider
-  7486  css    .bns-slider::-webkit-slider-thumb
-  7497  css    .bns-slider::-moz-range-thumb
-  7505  css    .bns-ticks
-  7514  css    .bns-ticks > span
-  7545  css    .bns-roi
-  7554  css    .bns-roi-title
-  7562  css    .bns-roi-inputs
-  7568  css    .bns-roi-field
-  7573  css    .bns-roi-field label
-  7582  css    .bns-roi-row
-  7590  css    .bns-roi-inputs > .bns-roi-field:first-child
-  7599  css    .bns-roi-static
-  7607  css    .bns-roi-inputwrap
-  7616  css    .bns-roi-inputwrap:focus-within
-  7621  css    .bns-roi-inputwrap input
-  7635  css    .bns-roi-inputwrap input::-webkit-inner-spin-button
-  7640  css    .bns-roi-suffix
-  7650  css    .bns-roi-row .bns-roi-inputwrap
-  7654  css    .bns-roi-row .bns-roi-inputwrap input
-  7658  css    .bns-roi-hint
-  7667  css    .bns-roi-hint-def
-  7673  css    .bns-roi-outputs
-  7678  css    .bns-roi-out
-  7687  css    .bns-roi-out-multiple
-  7691  css    .bns-roi-out-label
-  7699  css    .bns-roi-out-value
-  7708  css    .bns-roi-bespoke
-  7732  css    .bns-price-disclosure
-  7737  css    .bns-price-summary
-  7751  css    .bns-price-summary:focus-visible
-  7758  css    .bns-price-summary::before
-  7773  css    .bns-price-tablewrap
-  7778  css    .bns-price-table
-  7786  css    .bns-price-table td
-  7801  css    .bns-price-table thead th
-  7810  css    .bns-price-table tbody th
-  7814  css    .bns-price-table tbody td
-  7825  css    .bns-price-note
-  7834  @medi  @media (max-width: 980px)
-  7838  @medi  @media (max-width: 700px)
-  7846  css    .unlimited-price
-  7853  css    .unlimited-price-suffix
-  7860  css    .unlimited-period
-  7866  css    .unlimited-features
-  7874  css    .unlimited-features li
-  7882  css    .unlimited-features li::before
-  7890  css    .prop-cta-btn
-  7908  @medi  @media (max-width: 900px)
-  7918  css    .bgl-slider-wrap
-  7925  css    .bgl-slider-label
-  7933  css    .bgl-slider-val
-  7939  css    .bgl-slider
-  7949  css    .bgl-slider::-webkit-slider-thumb
-  7962  css    .bgl-slider::-moz-range-thumb
-  7971  css    .bgl-slider-ticks
-  7979  css    .bgl-slider-total
-  7987  css    .bgl-slider-total-label
-  7992  css    .bgl-slider-total-val
-  8002  css    .bgl-card-price-foot
-  8011  css    .bgl-card-price-foot-label
-  8017  css    .bgl-card-price-foot-val
-  8024  css    .bgl-combined-savings
-  8031  css    .bgl-combined-savings.is-active
-  8038  css    .prop-pricing-card.is-combined-banner
-  8048  css    .prop-pricing-card.is-combined-banner > div:first-child
-  8051  css    .prop-pricing-card.is-combined-banner .bgl-combined-cta-right
-  8054  @medi  @media (max-width: 900px)
-  8060  @medi  @media (max-width: 900px)
+  4741  css    .csf-rfv-pill.rfv-active
+  4805  css    #csfColEnrich .csf-profile
+  4809  css    .csf-profile
+  4824  css    .csf-profile-stats
+  4836  css    .csf-profile.is-enriched .csf-profile-stats
+  4841  css    .csf-profile-stat
+  4845  css    .csf-profile-stat-num
+  4856  css    .csf-profile-stat-label
+  4864  css    .csf-profile-head
+  4872  css    .csf-profile-head-meta
+  4879  css    .csf-state-badge
+  4897  css    .csf-state-badge-toggle
+  4910  css    .csf-state-badge-thumb
+  4926  css    .csf-state-badge-opt
+  4939  css    .csf-profile.is-enriched .csf-state-badge-thumb
+  4947  css    .csf-state-badge-dot
+  4954  css    .csf-profile.is-enriched .csf-state-badge
+  4959  css    .csf-profile.is-enriched .csf-state-badge-dot
+  4965  @keyf  @keyframes csfBadgeDot
+  4969  css    .csf-profile-avatar-wrap
+  4973  css    .csf-profile-avatar
+  4982  css    .csf-profile-avatar img
+  4985  css    .csf-profile-vip
+  4995  css    .csf-profile-name
+  4999  css    .csf-profile-id
+  5003  css    .csf-profile-block
+  5008  css    .csf-profile-block-head
+  5014  css    .csf-profile-block-title
+  5017  css    .csf-profile-block-action
+  5024  css    .csf-profile-list
+  5027  css    .csf-profile-row
+  5035  css    .csf-profile-row .csf-pr-label
+  5044  css    .csf-profile-row .csf-pr-val
+  5052  css    .csf-profile-enriched .csf-profile-row .csf-pr-label
+  5056  css    .csf-profile-enriched .csf-profile-row .csf-pr-label::before
+  5064  css    .csf-profile-enriched .csf-profile-row .csf-pr-val
+  5068  css    .csf-profile-enriched .csf-profile-row
+  5076  css    .csf-profile.is-enriched .csf-profile-enriched .csf-profile-row
+  5088  css    .csf-profile-enriched
+  5092  @medi  @media (prefers-reduced-motion: reduce)
+  5100  @medi  @media (max-width: 1100px)
+  5127  @medi  @media (max-width: 768px)
+  5136  @medi  @media (max-width: 500px)
+  5146  css    .propensity-section
+  5155  css    .propensity-inner
+  5165  css    .propensity-header
+  5170  css    .propensity-eyebrow
+  5178  css    .propensity-headline
+  5188  css    .propensity-headline .gradient
+  5194  css    .propensity-desc
+  5205  css    .propensity-body
+  5212  css    .propensity-left
+  5218  css    .propensity-stats
+  5229  css    .propensity-stat
+  5236  css    .propensity-stat + .propensity-stat
+  5241  css    .propensity-stat-arrow
+  5248  css    .propensity-stat-value
+  5260  css    .propensity-stat-asterisk
+  5268  css    .propensity-stat-label
+  5276  css    .propensity-caveat
+  5290  css    .propensity-caveat-inline
+  5298  css    .propensity-caveat-inline span
+  5307  css    .propensity-aud-label
+  5318  css    .propensity-aud-label-stats
+  5321  css    .propensity-auds
+  5327  css    .propensity-aud
+  5334  css    .propensity-aud img
+  5342  css    .propensity-aud-name
+  5349  @medi  @media (max-width: 700px)
+  5357  css    .propensity-quotes
+  5363  css    .propensity-quote
+  5381  css    .propensity-quote::before
+  5396  css    .propensity-quote::after
+  5408  @medi  @media (max-width: 980px)
+  5413  css    .propensity-visual
+  5424  css    .propensity-video-frame
+  5434  css    .propensity-video-frame video
+  5452  css    .propensity-video-poster
+  5470  css    .propensity-video-logo
+  5481  @medi  @media (max-width: 980px)
+  5580  @medi  @media (max-width: 540px)
+  5601  css    .mf-team
+  5607  css    .mf-team-title
+  5615  css    .mf-team-sub
+  5626  css    .mf-team-grid
+  5633  @medi  @media (max-width: 1200px)
+  5639  @medi  @media (max-width: 700px)
+  5646  css    .mf-team-card
+  5659  css    .mf-team-card:hover
+  5663  css    .mf-team-photo
+  5673  css    .mf-team-photo::after
+  5681  css    .mf-team-photo img
+  5687  css    .mf-team-name
+  5695  css    .mf-team-role
+  5706  css    .mf-team-email
+  5727  css    .mf-team-email:hover
+  5732  css    .mf-team-email::before
+  5746  css    .mf-team-pills
+  5755  css    .mf-team-pills .mf-team-email
+  5766  css    .mf-team-li
+  5791  css    .mf-team-li-icon
+  5802  css    .mf-team-li-icon::before
+  5812  css    .mf-team-li:hover
+  5818  css    .mf-team-cta-wrap
+  5823  css    .mf-team-cta
+  5838  css    .mf-team-cta:hover
+  5843  @medi  @media (max-width: 1200px)
+  5856  @medi  @media (max-width: 900px)
+  5867  css    .mf-cs
+  5872  css    .mf-cs-inner
+  5876  css    .mf-cs-title
+  5884  css    .mf-cs-title .gradient
+  5890  css    .mf-cs-grid
+  5895  css    .mf-cs-card
+  5910  css    .mf-cs-card-text
+  5919  css    .mf-cs-card-stat
+  5926  css    .mf-cs-card-headline
+  5932  css    .mf-cs-card-body
+  5938  @medi  @media (max-width: 1200px)
+  5952  @medi  @media (max-width: 700px)
+  5965  css    .reveal
+  5971  css    .reveal.reveal-in
+  5979  css    .reveal-stagger > *
+  5994  css    .propensity-quote, .mf-cs-card, .mf-team-card
+  5997  css    .propensity-quote:hover
+  6001  css    .mf-cs-card:hover
+  6005  css    .mf-team-card:hover .mf-team-photo
+  6008  css    .mf-team-photo
+  6014  @medi  @media (prefers-reduced-motion: reduce)
+  6032  css    .aji-case-section
+  6036  css    .aji-case-inner
+  6042  css    .aji-case-header
+  6046  css    .aji-case-heading
+  6054  css    .aji-case-subhead
+  6064  css    .aji-case-subhead::before
+  6076  css    .aji-case-subhead span
+  6087  css    .aji-case-eyebrow
+  6098  css    .aji-case-eyebrow-dot
+  6105  css    .aji-case-eyebrow-logo
+  6113  css    .aji-case-body-compact
+  6120  css    .aji-case-copy-col
+  6127  css    .aji-case-heading-compact
+  6135  css    .aji-case-heading-grad
+  6141  css    .aji-case-subhead-compact
+  6156  css    .aji-case-challenge-card
+  6164  css    .aji-case-challenge-card:hover
+  6168  css    .aji-case-challenge-title
+  6175  css    .aji-case-challenge-body-compact
+  6183  css    .aji-case-results-grid
+  6188  css    .aji-case-result-box
+  6196  css    .aji-case-result-box:hover
+  6200  css    .aji-case-result-box.is-hnw
+  6204  css    .aji-case-result-box.is-uhnw
+  6208  css    .aji-case-result-label
+  6216  css    .aji-case-result-box.is-uhnw .aji-case-result-label
+  6219  css    .aji-case-stat-pills
+  6224  css    .aji-case-stat-pill
+  6238  css    .aji-case-interior-col
+  6243  css    .aji-case-interior-photo
+  6254  css    .aji-case-interior-photo:hover
+  6258  css    .aji-case-interior-photo img
+  6268  css    .aji-case-interior-overlay
+  6275  css    .aji-case-interior-brand
+  6281  css    .aji-case-interior-sector
+  6289  css    .aji-case-quote-band-compact
+  6301  css    .aji-case-quote-band-compact:hover
+  6305  css    .aji-case-quote-avatar-sm
+  6313  css    .aji-case-quote-avatar-sm img
+  6320  css    .aji-case-quote-text-sm
+  6327  css    .aji-case-quote-band-compact .aji-case-quote-attrib
+  6335  @medi  @media (max-width: 900px)
+  6348  css    .prop-commercials
+  6353  css    .prop-commercials-inner
+  6361  css    .prop-commercials:has(.prop-commercials-inner.one-fold)
+  6369  css    .prop-commercials-title
+  6375  css    .prop-commercials-sub
+  6382  css    .prop-pricing-grid
+  6395  @medi  @media (max-width: 1100px)
+  6398  @medi  @media (max-width: 720px)
+  6408  css    .bgl-card-header
+  6415  css    .bgl-card-header .prop-refresh-pill
+  6419  css    .bgl-card-header-solo
+  6425  css    .bgl-refresh-note
+  6439  css    .bgl-refresh-note-dot
+  6449  css    .bgl-combined-body
+  6455  css    .bgl-combined-body-terms
+  6460  css    .bgl-card-tag
+  6475  css    .bgl-card-tag-bright
+  6486  css    .bgl-activation-tiles
+  6491  css    .bgl-activation-tile-wrap
+  6497  css    .bgl-activation-tile-card
+  6515  css    .bgl-activation-tile-card:hover
+  6519  css    .bgl-activation-tile-card img
+  6534  css    .bgl-activation-tile-status
+  6547  css    .bgl-activation-tile-status::before
+  6554  css    .bgl-activation-tile-status.is-available
+  6559  css    .bgl-activation-tile-status.is-available::before
+  6563  css    .bgl-activation-tile-status.is-coming
+  6568  css    .bgl-activation-tile-status.is-coming::before
+  6572  @keyf  @keyframes bglStatusPulseGreen
+  6577  @keyf  @keyframes bglStatusPulseAmber
+  6582  @medi  @media (max-width: 480px)
+  6586  css    .prop-pricing-card
+  6607  css    .prop-pricing-card.unlimited
+  6616  css    .prop-pricing-card.unlimited:hover
+  6620  css    .prop-pricing-card.unlimited.is-better-value
+  6625  @keyf  @keyframes propUnlimitedPulse
+  6635  @medi  @media (prefers-reduced-motion: reduce)
+  6640  css    .prop-refresh-pill
+  6655  css    .prop-refresh-pill .prop-refresh-dot
+  6662  css    .prop-refresh-pill-bright
+  6667  css    .prop-refresh-pill-bright .prop-refresh-dot
+  6671  css    .prop-pricing-card-name
+  6684  css    .prop-card-volume
+  6698  css    .prop-card-volume-dot
+  6705  css    .prop-pricing-card-headline
+  6715  css    .prop-pricing-card-headline:empty
+  6721  css    .prop-slider-row
+  6727  css    .prop-slider-sites-num
+  6733  css    .prop-slider-sites-label
+  6738  css    .prop-slider
+  6748  css    .prop-slider::-webkit-slider-thumb
+  6759  css    .prop-slider::-moz-range-thumb
+  6767  css    .prop-slider-ticks
+  6776  css    .prop-slider-ticks > span
+  6782  css    .prop-slider-ticks > span:first-child
+  6785  css    .prop-slider-ticks > span:last-child
+  6788  css    .prop-price-display
+  6795  css    .prop-price-num
+  6801  css    .prop-price-period
+  6806  css    .prop-price-old
+  6813  css    .prop-price-meta
+  6819  css    .prop-pricing-features
+  6824  css    .prop-pricing-features li
+  6832  css    .prop-pricing-features li:last-child
+  6835  css    .prop-pricing-features li::before
+  6848  css    .prop-features-note
+  6858  css    .prop-outcome-statement
+  6869  css    .prop-steps
+  6874  css    .prop-step
+  6878  css    .prop-step-num
+  6893  css    .prop-step-title
+  6900  css    .prop-step-body
+  6906  @medi  @media (max-width: 700px)
+  6917  css    .prop-steps-slider
+  6926  css    .prop-steps-slider-left .prop-steps
+  6932  css    .prop-steps-slider-left .prop-step
+  6948  css    .prop-step-icon
+  6958  css    .prop-step-icon svg
+  6971  css    .prop-steps-slider-right .bns-widget
+  6980  css    .prop-steps-slider-right .bns-roi-outputs
+  6989  @medi  @media (max-width: 980px)
+  6995  css    .prop-added-value
+  7011  css    .prop-added-value-tag
+  7028  @medi  @media (max-width: 700px)
+  7036  css    .prop-added-value-title
+  7043  css    .prop-added-value-sub
+  7049  css    .prop-added-value-list
+  7054  css    .prop-added-value-list li
+  7063  css    .prop-added-value-list li::before
+  7076  css    .prop-added-value-logos
+  7083  css    .prop-added-value-logos img
+  7092  css    .prop-tier-table
+  7099  css    .prop-tier-row
+  7105  css    .prop-tier-row.active
+  7113  css    .prop-savings-badge
+  7132  css    .prop-savings-badge strong
+  7136  @medi  @media (max-width: 520px)
+  7145  css    .prop-commercials-footnote
+  7153  css    .prop-crossover-hint-title
+  7163  css    .prop-crossover-hint-title::before
+  7172  css    .prop-crossover-hint-body strong
+  7180  css    .prop-cpa-callout
+  7195  css    .prop-cpa-headline
+  7201  css    .prop-cpa-headline strong
+  7209  css    .prop-cpa-sub
+  7215  css    .prop-cpa-callout-light
+  7225  css    .prop-card-bottom
+  7232  css    .prop-card-channels
+  7237  css    .prop-card-channels-light
+  7240  css    .prop-card-channels-label
+  7248  css    .prop-card-channels-light .prop-card-channels-label
+  7253  css    .prop-card-channels-logos
+  7260  css    .prop-card-channels-logos img
+  7277  css    .prop-card-hero-row
+  7283  css    .prop-card-hero-statement
+  7287  css    .prop-card-hero-price
+  7295  css    .prop-card-hero-volume-text
+  7303  css    .prop-card-hero-cadence
+  7313  css    .prop-tiers
+  7318  css    .prop-tier-box
+  7330  css    .prop-tier-label
+  7338  css    .prop-tier-volume
+  7345  css    .prop-tier-price
+  7350  @medi  @media (max-width: 700px)
+  7362  css    .bns-widget
+  7386  css    .bns-left
+  7397  css    .bns-right
+  7402  css    .bns-readouts
+  7406  css    .bns-readout
+  7414  css    .bns-readout-price
+  7420  css    .bns-readout-label
+  7428  css    .bns-readout-value
+  7436  css    .bns-readout-sub
+  7446  css    .bns-eff
+  7459  css    .bns-price-min
+  7469  css    .bns-slider-head
+  7480  css    .bns-slider
+  7490  css    .bns-slider::-webkit-slider-thumb
+  7501  css    .bns-slider::-moz-range-thumb
+  7509  css    .bns-ticks
+  7518  css    .bns-ticks > span
+  7549  css    .bns-roi
+  7558  css    .bns-roi-title
+  7566  css    .bns-roi-inputs
+  7572  css    .bns-roi-field
+  7577  css    .bns-roi-field label
+  7586  css    .bns-roi-row
+  7594  css    .bns-roi-inputs > .bns-roi-field:first-child
+  7603  css    .bns-roi-static
+  7611  css    .bns-roi-inputwrap
+  7620  css    .bns-roi-inputwrap:focus-within
+  7625  css    .bns-roi-inputwrap input
+  7639  css    .bns-roi-inputwrap input::-webkit-inner-spin-button
+  7644  css    .bns-roi-suffix
+  7654  css    .bns-roi-row .bns-roi-inputwrap
+  7658  css    .bns-roi-row .bns-roi-inputwrap input
+  7662  css    .bns-roi-hint
+  7671  css    .bns-roi-hint-def
+  7677  css    .bns-roi-outputs
+  7682  css    .bns-roi-out
+  7691  css    .bns-roi-out-multiple
+  7695  css    .bns-roi-out-label
+  7703  css    .bns-roi-out-value
+  7712  css    .bns-roi-bespoke
+  7736  css    .bns-price-disclosure
+  7741  css    .bns-price-summary
+  7755  css    .bns-price-summary:focus-visible
+  7762  css    .bns-price-summary::before
+  7777  css    .bns-price-tablewrap
+  7782  css    .bns-price-table
+  7790  css    .bns-price-table td
+  7805  css    .bns-price-table thead th
+  7814  css    .bns-price-table tbody th
+  7818  css    .bns-price-table tbody td
+  7829  css    .bns-price-note
+  7838  @medi  @media (max-width: 980px)
+  7842  @medi  @media (max-width: 700px)
+  7850  css    .unlimited-price
+  7857  css    .unlimited-price-suffix
+  7864  css    .unlimited-period
+  7870  css    .unlimited-features
+  7878  css    .unlimited-features li
+  7886  css    .unlimited-features li::before
+  7894  css    .prop-cta-btn
+  7912  @medi  @media (max-width: 900px)
+  7922  css    .bgl-slider-wrap
+  7929  css    .bgl-slider-label
+  7937  css    .bgl-slider-val
+  7943  css    .bgl-slider
+  7953  css    .bgl-slider::-webkit-slider-thumb
+  7966  css    .bgl-slider::-moz-range-thumb
+  7975  css    .bgl-slider-ticks
+  7983  css    .bgl-slider-total
+  7991  css    .bgl-slider-total-label
+  7996  css    .bgl-slider-total-val
+  8006  css    .bgl-card-price-foot
+  8015  css    .bgl-card-price-foot-label
+  8021  css    .bgl-card-price-foot-val
+  8028  css    .bgl-combined-savings
+  8035  css    .bgl-combined-savings.is-active
+  8042  css    .prop-pricing-card.is-combined-banner
+  8052  css    .prop-pricing-card.is-combined-banner > div:first-child
+  8055  css    .prop-pricing-card.is-combined-banner .bgl-combined-cta-right
+  8058  @medi  @media (max-width: 900px)
+  8064  @medi  @media (max-width: 900px)
 ```
