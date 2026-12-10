@@ -47,7 +47,7 @@ const STK_DELIVERABLES = [
       'Any additional mailers at a discounted £1 per DM'],
     price: '£24,000' },
   { title: 'Outra platform access', icon: 'platform',
-    notes: ['Meta and Google audiences', 'For both prospecting and retargeting',
+    notes: ['Meta and Google audiences for both prospecting and retargeting',
       'Support setting up value-based bidding on Meta', '£999 per month for 3 months'],
     price: '£3,000' },
   { title: 'Campaign strategy & performance', icon: 'strategy',
