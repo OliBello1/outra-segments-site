@@ -70,7 +70,7 @@ const STK_TOTALS = { value: '£42,000', price: '£29,500', saving: '£12,500' };
 // Offer terms, read as a timeline.
 const STK_OFFER_TERMS = [
   'Sign and pay up front by 18th December 2026',
-  'Target: Stackt’s HubSpot profiles ingested before Christmas',
+  'Target timeline to ingest your HubSpot profiles before Christmas',
   'Working session before Christmas or in the first week back in January to kick off a hyper-targeted strategy, capturing demand from the end of January onwards',
 ];
 
