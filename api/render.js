@@ -116,7 +116,7 @@ const FIRST_PARTY_FIELDS = ['First Party Heading', 'First Party Desc', 'First Pa
   'Activate Title', 'Activate Bullet 1', 'Activate Bullet 2', 'Activate Bullet 3'];
 
 // Outra x Stackt proposal page: the DirectMail page with the Stackt logo in
-// place of Zap Post, five audience cards in place of the category guide, the
+// place of Zap Post, seven audience cards in place of the category guide, the
 // CRM enrichment section under them, and a fixed proposal table in place of
 // the pricing slider (api/_stackt.js).
 SLUG_ALIASES.stackt = {
