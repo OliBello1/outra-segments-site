@@ -87,6 +87,7 @@ const STK_CITY_DEF = [
 ];
 const STK_CITIES = [
   { key: 'london', name: 'London', total: '27,115', share: '0.1% of UK households',
+    note: 'London here means postcode districts fully within the M25.',
     map: 'stackt-map-london.jpg', mapAlt: 'Greater London, shaded by where this audience lives',
     // Top 20. The deck's top 10 are the dashboard figures reduced by 15%;
     // positions 11-20 are reduced the same way.
@@ -160,6 +161,7 @@ const STK_CSS = ''
   + '.stk-city-num-label { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, 0.8); }\n'
   + '.stk-city-share { margin-top: 10px; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 700;'
   +   ' background: rgba(159, 170, 255, 0.18); color: #c9d0ff; }\n'
+  + '.stk-city-note { margin-top: 10px; font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, 0.55); }\n'
   + '.stk-city-pc { grid-column: 2; grid-row: 2; }\n'
   + '.stk-city-pc-head { display: flex; justify-content: space-between; padding-bottom: 8px; margin-bottom: 4px; font-size: 11px;'
   +   ' font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55);'
@@ -404,7 +406,8 @@ function stkCityPanel(c, i) {
     +     '<span class="stk-city-map-tag">Illustrative data</span></div>'
     +   '<div class="stk-city-stat"><span class="stk-city-num">' + c.total + '</span>'
     +     '<span class="stk-city-num-label">households in ' + stkEscape(c.name) + '</span>'
-    +     '<span class="stk-city-share">' + stkEscape(c.share) + '</span></div>'
+    +     '<span class="stk-city-share">' + stkEscape(c.share) + '</span>'
+    +     (c.note ? '<span class="stk-city-note">' + stkEscape(c.note) + '</span>' : '') + '</div>'
     +   '<div class="stk-city-pc"><div class="stk-city-pc-head"><span>Top ' + c.postcodes.length + ' postcodes</span><span>Households</span></div>'
     +     '<ol' + (c.postcodes.length > STK_PC_VISIBLE ? ' class="is-more"' : '') + '>' + rows + '</ol></div>'
     + '</div>';
