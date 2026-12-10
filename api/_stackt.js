@@ -86,15 +86,15 @@ const STK_CITY_DEF = [
   { icon: 'home', label: 'Home type', text: 'Renters, flats / maisonettes or small homes' },
 ];
 const STK_CITIES = [
-  { key: 'london', name: 'London', total: '27,115', share: '0.1% of UK households',
+  { key: 'london', name: 'London', total: '27,115', shareVal: '0.1%', shareLabel: 'of UK households',
     note: 'London here means postcode districts fully within the M25.',
-    map: 'stackt-map-london.jpg', mapAlt: 'Greater London, shaded by where this audience lives',
+    map: 'stackt-map-london.jpg', mapAlt: 'Greater London, shaded by where this audience lives', mapPos: '56% 52%',
     // Top 20. The deck's top 10 are the dashboard figures reduced by 15%;
     // positions 11-20 are reduced the same way.
     postcodes: [['E14', 1147], ['SW11', 709], ['SE1', 609], ['E1', 563], ['N1', 526], ['CR0', 389], ['SW6', 388], ['W2', 372], ['SW19', 366], ['NW6', 361],
       ['E16', 356], ['NW1', 351], ['N4', 340], ['SW18', 322], ['SW8', 319], ['N7', 306], ['NW3', 304], ['E3', 292], ['SE16', 275], ['SE10', 269]] },
-  { key: 'manchester', name: 'Manchester', total: '3,798', share: '0.01% of UK households',
-    map: 'stackt-map-manchester.jpg', mapAlt: 'Greater Manchester, shaded by where this audience lives',
+  { key: 'manchester', name: 'Manchester', total: '3,798', shareVal: '0.01%', shareLabel: 'of UK households',
+    map: 'stackt-map-manchester.jpg', mapAlt: 'Greater Manchester, shaded by where this audience lives', mapPos: '53% 51%',
     // Top 20, derived the same way as London's.
     postcodes: [['M3', 488], ['M15', 368], ['M4', 347], ['M1', 288], ['M5', 252], ['M20', 186], ['M50', 184], ['M16', 138], ['M6', 94], ['M14', 89],
       ['BL1', 82], ['M33', 65], ['M30', 53], ['M7', 52], ['M21', 48], ['SK1', 40], ['SK9', 39], ['BL9', 33], ['M8', 31], ['M26', 29]] },
@@ -154,12 +154,18 @@ const STK_CSS = ''
   + '.stk-city-map { grid-column: 1; grid-row: 1 / span 2; position: relative; min-height: 320px; border-radius: 12px;'
   +   ' overflow: hidden; background: #e8ecf0; }\n'
   + '.stk-city-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }\n'
-  + '.stk-city-stat { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; }\n'
+  // Stat row: the count on the left, the share-of-UK callout top right (the
+  // point being how small the audience is), the definition note beneath both.
+  + '.stk-city-stat { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto;'
+  +   ' gap: 8px 16px; align-items: start; }\n'
+  + '.stk-city-stat-main { display: flex; flex-direction: column; }\n'
   + '.stk-city-num { font-size: 44px; font-weight: 800; letter-spacing: -1.2px; line-height: 1; font-variant-numeric: tabular-nums; }\n'
   + '.stk-city-num-label { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, 0.8); }\n'
-  + '.stk-city-share { margin-top: 10px; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 700;'
-  +   ' background: rgba(159, 170, 255, 0.18); color: #c9d0ff; }\n'
-  + '.stk-city-note { margin-top: 10px; font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, 0.55); }\n'
+  + '.stk-city-share { display: flex; flex-direction: column; align-items: flex-end; max-width: 150px; padding: 10px 14px;'
+  +   ' border-radius: 12px; text-align: right; background: rgba(159, 170, 255, 0.14); border: 1px solid rgba(159, 170, 255, 0.28); }\n'
+  + '.stk-city-share-val { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; font-variant-numeric: tabular-nums; }\n'
+  + '.stk-city-share-label { margin-top: 5px; font-size: 12px; font-weight: 600; line-height: 1.3; color: #c9d0ff; }\n'
+  + '.stk-city-note { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: rgba(255, 255, 255, 0.55); }\n'
   + '.stk-city-pc { grid-column: 2; grid-row: 2; }\n'
   + '.stk-city-pc-head { display: flex; justify-content: space-between; padding-bottom: 8px; margin-bottom: 4px; font-size: 11px;'
   +   ' font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55);'
@@ -318,6 +324,8 @@ const STK_CSS = ''
   + '  .stk-city-map { order: 2; min-height: 0; aspect-ratio: 4 / 3; }\n'
   + '  .stk-city-pc { order: 3; }\n'
   + '  .stk-city-num { font-size: 38px; }\n'
+  + '  .stk-city-share { max-width: 130px; padding: 8px 12px; }\n'
+  + '  .stk-city-share-val { font-size: 22px; }\n'
   + '  .stk-com-intro { margin: -8px auto 24px; font-size: 15px; }\n'
   + '  .stk-com-card { padding: 0 18px; border-radius: 14px; }\n'
   // Each deliverable: title and price on one line, what's included beneath.
@@ -400,10 +408,13 @@ function stkCityPanel(c, i) {
     + '<span class="stk-pc-n">' + stkNum(n) + '</span></li>').join('');
   return ''
     + '<div class="stk-city" id="stk-city-' + c.key + '" data-city="' + c.key + '" role="tabpanel" aria-labelledby="stk-tab-' + c.key + '"' + (i ? ' hidden' : '') + '>'
-    +   '<div class="stk-city-map"><img src="/' + c.map + '" alt="' + stkEscape(c.mapAlt) + '" loading="lazy"></div>'
-    +   '<div class="stk-city-stat"><span class="stk-city-num">' + c.total + '</span>'
-    +     '<span class="stk-city-num-label">households in ' + stkEscape(c.name) + '</span>'
-    +     '<span class="stk-city-share">' + stkEscape(c.share) + '</span>'
+    // mapPos centres the cover crop on the shaded area (measured per image).
+    +   '<div class="stk-city-map"><img src="/' + c.map + '" alt="' + stkEscape(c.mapAlt) + '" loading="lazy"'
+    +     ' style="object-position:' + c.mapPos + '"></div>'
+    +   '<div class="stk-city-stat"><div class="stk-city-stat-main"><span class="stk-city-num">' + c.total + '</span>'
+    +     '<span class="stk-city-num-label">households in ' + stkEscape(c.name) + '</span></div>'
+    +     '<div class="stk-city-share"><span class="stk-city-share-val">' + stkEscape(c.shareVal) + '</span>'
+    +       '<span class="stk-city-share-label">' + stkEscape(c.shareLabel) + '</span></div>'
     +     (c.note ? '<span class="stk-city-note">' + stkEscape(c.note) + '</span>' : '') + '</div>'
     +   '<div class="stk-city-pc"><div class="stk-city-pc-head"><span>Top ' + c.postcodes.length + ' postcodes</span><span>Households</span></div>'
     +     '<ol' + (c.postcodes.length > STK_PC_VISIBLE ? ' class="is-more"' : '') + '>' + rows + '</ol></div>'
