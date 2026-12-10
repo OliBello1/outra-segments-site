@@ -402,7 +402,7 @@ function stkCityPanel(c, i) {
     + '<span class="stk-pc-n">' + stkNum(n) + '</span></li>').join('');
   return ''
     + '<div class="stk-city" id="stk-city-' + c.key + '" data-city="' + c.key + '" role="tabpanel" aria-labelledby="stk-tab-' + c.key + '"' + (i ? ' hidden' : '') + '>'
-    +   '<div class="stk-city-map"><img src="/signature-segments/' + c.map + '" alt="' + stkEscape(c.mapAlt) + '" loading="lazy">'
+    +   '<div class="stk-city-map"><img src="/' + c.map + '" alt="' + stkEscape(c.mapAlt) + '" loading="lazy">'
     +     '<span class="stk-city-map-tag">Illustrative data</span></div>'
     +   '<div class="stk-city-stat"><span class="stk-city-num">' + c.total + '</span>'
     +     '<span class="stk-city-num-label">households in ' + stkEscape(c.name) + '</span>'
