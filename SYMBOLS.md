@@ -23,7 +23,7 @@ Format: `LINE  kind  name`
    222  fn     replaceHouseholdSection
 ```
 
-## api/_render-helper.js (4108 lines, 53 symbols)
+## api/_render-helper.js (4114 lines, 53 symbols)
 
 ```
     17  fn     loadTemplate
@@ -41,47 +41,47 @@ Format: `LINE  kind  name`
    467  fn     buildChipsBlock
    494  fn     buildSearchSectionInner
    548  data   TRUSTED_BRANDS
-   576  fn     buildTrustedBrandsHtml
-   610  data   CHANNEL_TILES
-   647  fn     buildChannelTilesHtml
-   694  data   HERO_WORDMARKS
-   707  fn     buildHeroAvailableHtml
-   765  fn     buildPropensitySectionHtml
-  1025  data   TEAM_MEMBERS
-  1041  fn     teamMemberPhotoUrl
-  1046  fn     buildTeamSectionHtml
-  1113  fn     buildCommercialsHtml
-  2126  fn     buildHowStepsHtml
-  2169  fn     buildProposalTeamGridHtml
-  2209  data   CASE_STUDY_CARDS
-  2217  fn     buildCaseStudiesHtml
-  2254  fn     buildChannelsCopy
-  2283  fn     buildClosedLoopCopy
-  2333  data   DEFAULT_CRM_PROPERTIES
-  2343  data   DEFAULT_SCORE_BARS
-  2354  data   DEFAULT_INSIGHT_CARDS
-  2363  fn     buildCrmBadgeHtml
-  2374  fn     buildCrmPropertiesHtml
-  2408  fn     buildScoreRfv4Html
-  2436  fn     buildCrmProfileInitial
-  2442  fn     buildScoreBarsHtml
-  2467  fn     buildInsightCardsHtml
-  2490  fn     buildFirstPartySectionCopy
-  2543  fn     hasBrandedLayout
-  2554  fn     renderProposalHtml
-  2941  data   PROPOSAL_REORDERABLE_SECTION_IDS
-  2963  fn     applySectionStructureProposal
-  3034  fn     recordUsesProposalSections
-  3046  fn     renderHtml
-  3105  fn     buildOctopusEvSegmentSection
-  3256  fn     buildOctopusEvProposalCommercialsSection
-  3499  fn     renderOverviewHtmlImpl
-  3966  fn     renderUnifiedHtml
-  4096  fn     extractAllSecBlocks
-  4107  exp    module.exports
+   582  fn     buildTrustedBrandsHtml
+   616  data   CHANNEL_TILES
+   653  fn     buildChannelTilesHtml
+   700  data   HERO_WORDMARKS
+   713  fn     buildHeroAvailableHtml
+   771  fn     buildPropensitySectionHtml
+  1031  data   TEAM_MEMBERS
+  1047  fn     teamMemberPhotoUrl
+  1052  fn     buildTeamSectionHtml
+  1119  fn     buildCommercialsHtml
+  2132  fn     buildHowStepsHtml
+  2175  fn     buildProposalTeamGridHtml
+  2215  data   CASE_STUDY_CARDS
+  2223  fn     buildCaseStudiesHtml
+  2260  fn     buildChannelsCopy
+  2289  fn     buildClosedLoopCopy
+  2339  data   DEFAULT_CRM_PROPERTIES
+  2349  data   DEFAULT_SCORE_BARS
+  2360  data   DEFAULT_INSIGHT_CARDS
+  2369  fn     buildCrmBadgeHtml
+  2380  fn     buildCrmPropertiesHtml
+  2414  fn     buildScoreRfv4Html
+  2442  fn     buildCrmProfileInitial
+  2448  fn     buildScoreBarsHtml
+  2473  fn     buildInsightCardsHtml
+  2496  fn     buildFirstPartySectionCopy
+  2549  fn     hasBrandedLayout
+  2560  fn     renderProposalHtml
+  2947  data   PROPOSAL_REORDERABLE_SECTION_IDS
+  2969  fn     applySectionStructureProposal
+  3040  fn     recordUsesProposalSections
+  3052  fn     renderHtml
+  3111  fn     buildOctopusEvSegmentSection
+  3262  fn     buildOctopusEvProposalCommercialsSection
+  3505  fn     renderOverviewHtmlImpl
+  3972  fn     renderUnifiedHtml
+  4102  fn     extractAllSecBlocks
+  4113  exp    module.exports
 ```
 
-## api/_stackt.js (665 lines, 22 symbols)
+## api/_stackt.js (675 lines, 22 symbols)
 
 ```
     18  data   STK_AUDIENCES
@@ -93,19 +93,19 @@ Format: `LINE  kind  name`
     84  data   STK_CITY_DEF
     88  data   STK_CITIES
    105  fn     stkEscape
-   375  fn     stkCardHtml
-   399  fn     buildAudiencesSection
-   411  fn     stkNum
-   415  fn     stkCityPanel
-   491  fn     buildCitiesSection
-   512  fn     stkPriceCell
-   517  fn     stkIconHtml
-   522  fn     buildCommercialsSection
-   563  data   STK_MAP_CENTER
-   568  fn     stkCrmMap
-   636  fn     buildCrmMapScript
-   643  fn     stkReplaceSection
-   651  fn     applyStacktSections
+   385  fn     stkCardHtml
+   409  fn     buildAudiencesSection
+   421  fn     stkNum
+   425  fn     stkCityPanel
+   501  fn     buildCitiesSection
+   522  fn     stkPriceCell
+   527  fn     stkIconHtml
+   532  fn     buildCommercialsSection
+   573  data   STK_MAP_CENTER
+   578  fn     stkCrmMap
+   646  fn     buildCrmMapScript
+   653  fn     stkReplaceSection
+   661  fn     applyStacktSections
 ```
 
 ## api/microsite-auth.js (329 lines, 15 symbols)
@@ -142,18 +142,18 @@ Format: `LINE  kind  name`
     22  exp    module.exports
 ```
 
-## api/render.js (411 lines, 9 symbols)
+## api/render.js (415 lines, 9 symbols)
 
 ```
     31  data   SLUG_ALIASES
    108  data   FIRST_PARTY_FIELDS
-   151  fn     applyAlias
-   182  fn     moveSectionBefore
-   190  fn     airtableGet
-   225  fn     escapeHtml
-   237  fn     renderGate
-   308  fn     renderNotFound
-   317  exp    module.exports
+   155  fn     applyAlias
+   186  fn     moveSectionBefore
+   194  fn     airtableGet
+   229  fn     escapeHtml
+   241  fn     renderGate
+   312  fn     renderNotFound
+   321  exp    module.exports
 ```
 
 ## builder-template-proposal.html (13295 lines)

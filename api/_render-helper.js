@@ -570,6 +570,12 @@ const TRUSTED_BRANDS = [
   { key: 'monica-vinader', alt: 'Monica Vinader',      file: 'Monica Vinader Logo.svg', optIn: true },
   { key: 'hotel-chocolat', alt: 'Hotel Chocolat',      file: 'Hotel Chocolat Logo.jpg', optIn: true },
   { key: 'bed-kingdom',   alt: 'Bed Kingdom',          file: 'Bed Kingdom Logo.png', optIn: true },
+  // Added for the Stackt page (SVGs from Wikimedia Commons).
+  { key: 'tesco',         alt: 'Tesco',                file: 'Tesco Logo.svg', optIn: true },
+  { key: 'virgin-media',  alt: 'Virgin Media',         file: 'Virgin Media Logo.webp', optIn: true },
+  { key: 'axa',           alt: 'AXA',                  file: 'AXA Logo.svg', optIn: true },
+  { key: 'octopus-ev',    alt: 'Octopus EV',           file: 'Octopus EV Logo.svg', optIn: true },
+  { key: 'ikea',          alt: 'IKEA',                 file: 'IKEA Logo.svg', optIn: true },
 ];
 const TRUSTED_BRANDS_BASE = 'https://outra.vip/Company%20Logos/';
 

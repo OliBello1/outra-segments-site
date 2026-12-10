@@ -252,7 +252,16 @@ const STK_CSS = ''
   +   ' font-variant-numeric: tabular-nums; }\n'
   + '.stk-com-offer-save { display: inline-block; margin-top: 6px; padding: 4px 11px; border-radius: 100px; font-size: 14px;'
   +   ' font-weight: 700; background: rgba(61, 179, 158, 0.14); color: #2a8f7d; white-space: nowrap; }\n'
+  // Trusted-brands carousel: logos 20% bolder than the template's 50%, and a
+  // wider edge fade so a part-visible logo reads as dissolving rather than cut.
+  + '.social-proof-set img { opacity: 0.6; }\n'
+  + '.social-proof-set img[alt="Virgin Media"] { height: 38px; }\n'
+  + '.social-proof-scroll { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);'
+  +   ' mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%); }\n'
   // ── CRM enrichment (template g-firstparty) ──
+  // The template leaves only 16-40px above the title and up to 72px below
+  // the flow; match this page's other sections.
+  + '.cust-seg { padding-top: 72px; padding-bottom: 80px; }\n'
   // Its four-column flow needs ~1,430px but only stacks below 1100px, so in
   // between it overflowed the page. Share the width from 1270px (tighter side
   // padding, segmentation column kept at its natural width) and stack below
@@ -320,6 +329,7 @@ const STK_CSS = ''
   // Cities: definitions stack, the toggle fills the width, and the panel
   // becomes one column: stat, then map (at its own aspect), then postcodes.
   + '  .stk-cities { padding: 56px 16px 64px; }\n'
+  + '  .cust-seg { padding-top: 56px; padding-bottom: 64px; }\n'
   + '  .stk-cities-title { font-size: 26px; }\n'
   + '  .stk-cities-sub { font-size: 15px; }\n'
   + '  .stk-cities-def { grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }\n'

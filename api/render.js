@@ -126,6 +126,10 @@ SLUG_ALIASES.stackt = {
     'Slug': 'Stackt',
     'Brand Name': 'Stackt',
     'Logo URL': 'https://outra.vip/Stackt%20Logo.svg',
+    // DirectMail's carousel minus the FA (no work done with them), plus
+    // Dayinsure and the brands added for this page.
+    'Trusted Brands JSON': JSON.stringify(JSON.parse(SLUG_ALIASES.directmail.overrides['Trusted Brands JSON'])
+      .filter((k) => k !== 'fa').concat(['dayinsure', 'tesco', 'virgin-media', 'axa', 'octopus-ev', 'ikea'])),
     'Section Order': JSON.stringify(['g-header', 'g-household', 'g-trusted', 'g-search', 'g-firstparty', 'g-commercials']),
     'Section Hidden': JSON.stringify(['g-hero', 'g-channels', 'g-closedloop',
       'g-casestudies', 'g-aji-case', 'g-team', 'g-commercials-beagle', 'g-getintouch']),
