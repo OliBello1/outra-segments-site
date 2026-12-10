@@ -81,26 +81,31 @@ Format: `LINE  kind  name`
   4107  exp    module.exports
 ```
 
-## api/_stackt.js (446 lines, 17 symbols)
+## api/_stackt.js (616 lines, 22 symbols)
 
 ```
     18  data   STK_AUDIENCES
     28  data   STK_CATS
     37  data   STK_DELIVERABLES
     61  data   STK_ICONS
-    69  data   STK_TOTALS
-    71  data   STK_OFFER_TERMS
-    79  fn     stkEscape
-   258  fn     stkCardHtml
-   282  fn     buildAudiencesSection
-   293  fn     stkPriceCell
-   298  fn     stkIconHtml
-   303  fn     buildCommercialsSection
-   344  data   STK_MAP_CENTER
-   349  fn     stkCrmMap
-   417  fn     buildCrmMapScript
-   424  fn     stkReplaceSection
-   432  fn     applyStacktSections
+    71  data   STK_TOTALS
+    73  data   STK_OFFER_TERMS
+    84  data   STK_CITY_DEF
+    88  data   STK_CITIES
+   110  fn     stkEscape
+   361  fn     stkCardHtml
+   385  fn     buildAudiencesSection
+   397  fn     stkNum
+   401  fn     stkCityPanel
+   444  fn     buildCitiesSection
+   463  fn     stkPriceCell
+   468  fn     stkIconHtml
+   473  fn     buildCommercialsSection
+   514  data   STK_MAP_CENTER
+   519  fn     stkCrmMap
+   587  fn     buildCrmMapScript
+   594  fn     stkReplaceSection
+   602  fn     applyStacktSections
 ```
 
 ## api/microsite-auth.js (329 lines, 15 symbols)

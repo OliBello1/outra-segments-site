@@ -63,6 +63,8 @@ const STK_ICONS = {
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
   platform: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2.5 2 4-4"/></svg>',
   strategy: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><path d="M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10M10 20v-5h4v5"/></svg>',
 };
 // Value is the sum of the priced deliverables (£15,000 + £24,000 + £3,000);
 // keep it in step with them. Saving = value - price.
@@ -75,6 +77,35 @@ const STK_OFFER_TERMS = [
 ];
 
 const STK_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+
+// ── "Where this audience lives" (from the Stackt Audience deck) ──
+// One audience definition, cut for two cities; a toggle swaps the city. Maps
+// are the deck's own, re-encoded as JPEG in public/.
+const STK_CITY_DEF = [
+  { icon: 'calendar', label: 'Move timing', text: 'Moving within the next 6 weeks or moved within the last 3 months' },
+  { icon: 'home', label: 'Home type', text: 'Renters, flats / maisonettes or small homes' },
+];
+const STK_CITIES = [
+  { key: 'london', name: 'London', total: '27,115', share: '0.1% of UK households',
+    map: 'stackt-map-london.jpg', mapAlt: 'Greater London, shaded by where this audience lives',
+    // The deck's top 10 are the dashboard figures reduced by 15%; the rest
+    // below are reduced the same way. Positions 11-39 are contiguous; the
+    // dashboard rows between E15 and N3, and between TW9 and NW4, weren't supplied.
+    postcodes: [['E14', 1147], ['SW11', 709], ['SE1', 609], ['E1', 563], ['N1', 526], ['CR0', 389], ['SW6', 388], ['W2', 372], ['SW19', 366], ['NW6', 361],
+      ['E16', 356], ['NW1', 351], ['N4', 340], ['SW18', 322], ['SW8', 319], ['N7', 306], ['NW3', 304], ['E3', 292], ['SE16', 275], ['SE10', 269],
+      ['E17', 259], ['W12', 257], ['SW15', 248], ['SE18', 243], ['E2', 241], ['W5', 229], ['N8', 223], ['SW17', 223], ['EC1V', 218], ['NW2', 218],
+      ['HA1', 216], ['NW9', 206], ['SW3', 203], ['W6', 198], ['W14', 196], ['W9', 195], ['SW16', 195], ['NW8', 194], ['E15', 193],
+      ['N3', 118], ['N15', 117], ['NW11', 117], ['N12', 116], ['SW10', 116], ['W13', 114], ['SE25', 113], ['TW1', 113], ['SW1P', 113], ['SE3', 111], ['SE11', 111], ['TW9', 111],
+      ['NW4', 108], ['SW1V', 105], ['W8', 105], ['E9', 104], ['UB7', 103], ['N6', 98], ['HA0', 98], ['TW7', 97], ['SM1', 97], ['NW5', 97], ['UB3', 95], ['HA8', 95]] },
+  { key: 'manchester', name: 'Manchester', total: '3,798', share: '0.01% of UK households',
+    map: 'stackt-map-manchester.jpg', mapAlt: 'Greater Manchester, shaded by where this audience lives',
+    postcodes: [['M3', 488], ['M15', 368], ['M4', 347], ['M1', 288], ['M5', 252], ['M20', 186], ['M50', 184], ['M16', 138], ['M6', 94], ['M14', 89],
+      // Positions 11-32: the supplied figures reduced by 15%, rounded.
+      ['BL1', 82], ['M33', 65], ['M30', 53], ['M7', 52], ['M21', 48], ['SK1', 40], ['SK9', 39], ['BL9', 33], ['M8', 31], ['M26', 29],
+      ['M27', 26], ['M25', 23], ['BL3', 22], ['OL6', 22], ['M32', 22], ['M19', 22], ['SK4', 22], ['BL5', 21], ['SK11', 20], ['M40', 20], ['M9', 20], ['M17', 19]] },
+];
+// Rows visible before the postcode list scrolls.
+const STK_PC_VISIBLE = 10;
 
 function stkEscape(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -94,6 +125,64 @@ const STK_CSS = ''
   // Room for a two-line name + note, so every image and button lines up.
   + '.stk-aud-grid .card-body { min-height: 73px; }\n'
   + '.stk-aud-note { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--text-muted); }\n'
+  // ── Where this audience lives ──
+  // Same navy as the commercials. Definition chips, then a segmented London /
+  // Manchester toggle, then one panel: map left, stat + postcode bars right.
+  + '.stk-cities { background: linear-gradient(160deg, #0A135B 0%, #131F8C 100%); color: #fff; padding: 72px 24px 80px; }\n'
+  + '.stk-cities-inner { max-width: 1060px; margin: 0 auto; }\n'
+  + '.stk-cities-head { max-width: 720px; margin: 0 auto 28px; text-align: center; }\n'
+  + '.stk-cities-title { margin: 0 0 10px; font-size: 30px; font-weight: 800; letter-spacing: -0.6px; }\n'
+  + '.stk-cities-sub { margin: 0; font-size: 17px; line-height: 1.55; color: rgba(255, 255, 255, 0.78); }\n'
+  + '.stk-cities-def { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }\n'
+  + '.stk-def { display: flex; align-items: flex-start; gap: 12px; flex: 1 1 320px; max-width: 470px; padding: 14px 16px;'
+  +   ' border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }\n'
+  + '.stk-def-icon { flex: 0 0 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px;'
+  +   ' background: rgba(255, 255, 255, 0.08); color: #9FAAFF; }\n'
+  + '.stk-def-icon svg { width: 18px; height: 18px; }\n'
+  + '.stk-def-label { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.7px;'
+  +   ' text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }\n'
+  + '.stk-def-text { font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.9); }\n'
+  + '.stk-cities-toggle { display: flex; justify-content: center; margin-bottom: 20px; }\n'
+  + '.stk-seg { display: inline-flex; padding: 4px; border-radius: 100px; background: rgba(255, 255, 255, 0.1);'
+  +   ' border: 1px solid rgba(255, 255, 255, 0.12); }\n'
+  + '.stk-seg button { appearance: none; border: 0; background: transparent; color: rgba(255, 255, 255, 0.75); font: inherit;'
+  +   ' font-size: 15px; font-weight: 700; padding: 10px 28px; border-radius: 100px; cursor: pointer;'
+  +   ' transition: background 0.2s, color 0.2s; }\n'
+  + '.stk-seg button[aria-selected="true"] { background: #fff; color: var(--outra-navy); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }\n'
+  + '.stk-seg button:focus-visible { outline: 2px solid #9FAAFF; outline-offset: 2px; }\n'
+  + '.stk-city { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr;'
+  +   ' gap: 20px 28px; padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.06);'
+  +   ' border: 1px solid rgba(255, 255, 255, 0.1); animation: stk-city-in 0.28s ease; }\n'
+  + '.stk-city[hidden] { display: none; }\n'
+  + '@keyframes stk-city-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }\n'
+  // The map fills the left column's full height (cover-cropped a little).
+  + '.stk-city-map { grid-column: 1; grid-row: 1 / span 2; position: relative; min-height: 320px; border-radius: 12px;'
+  +   ' overflow: hidden; background: #e8ecf0; }\n'
+  + '.stk-city-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }\n'
+  + '.stk-city-map-tag { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 100px;'
+  +   ' background: rgba(255, 255, 255, 0.9); font-size: 11px; font-weight: 600; color: rgba(20, 24, 60, 0.6); }\n'
+  + '.stk-city-stat { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; }\n'
+  + '.stk-city-num { font-size: 44px; font-weight: 800; letter-spacing: -1.2px; line-height: 1; font-variant-numeric: tabular-nums; }\n'
+  + '.stk-city-num-label { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, 0.8); }\n'
+  + '.stk-city-share { margin-top: 10px; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 700;'
+  +   ' background: rgba(159, 170, 255, 0.18); color: #c9d0ff; }\n'
+  + '.stk-city-pc { grid-column: 2; grid-row: 2; }\n'
+  + '.stk-city-pc-head { display: flex; justify-content: space-between; padding-bottom: 8px; margin-bottom: 4px; font-size: 11px;'
+  +   ' font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55);'
+  +   ' border-bottom: 1px solid rgba(255, 255, 255, 0.12); }\n'
+  // Ten rows show; longer lists scroll inside, with a fade (is-more, toggled
+  // by the script) until the end is reached.
+  + '.stk-city-pc ol { list-style: none; margin: 0; padding: 0; max-height: 310px; overflow-y: auto; overscroll-behavior: contain;'
+  +   ' scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.3) transparent; }\n'
+  + '.stk-city-pc ol::-webkit-scrollbar { width: 6px; }\n'
+  + '.stk-city-pc ol::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 100px; }\n'
+  + '.stk-city-pc ol.is-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);'
+  +   ' mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }\n'
+  + '.stk-city-pc li { display: grid; grid-template-columns: 52px 1fr 56px; align-items: center; gap: 10px; padding: 5px 6px 5px 0; font-size: 14px; }\n'
+  + '.stk-pc-code { font-weight: 700; }\n'
+  + '.stk-pc-bar { height: 8px; border-radius: 100px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }\n'
+  + '.stk-pc-bar i { display: block; height: 100%; border-radius: 100px; background: linear-gradient(90deg, #6274ff, #9FAAFF); }\n'
+  + '.stk-pc-n { text-align: right; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.85); }\n'
   // ── Commercials ──
   // Three columns: deliverable | what's included | price. Titles and prices
   // share a size and line-height so each row's first lines sit level.
@@ -221,6 +310,20 @@ const STK_CSS = ''
   + '  .stk-aud-grid { gap: 12px; }\n'
   + '  .stk-aud-grid .card-wrapper { flex-basis: calc((100% - 12px) / 2); }\n'
   + '  .stk-aud-grid .card-wrapper.has-card-image { height: 290px; }\n'
+  // Cities: definitions stack, the toggle fills the width, and the panel
+  // becomes one column: stat, then map (at its own aspect), then postcodes.
+  + '  .stk-cities { padding: 56px 16px 64px; }\n'
+  + '  .stk-cities-title { font-size: 26px; }\n'
+  + '  .stk-cities-sub { font-size: 15px; }\n'
+  + '  .stk-def { flex-basis: 100%; max-width: none; }\n'
+  + '  .stk-seg { width: 100%; }\n'
+  + '  .stk-seg button { flex: 1; padding: 10px 12px; }\n'
+  + '  .stk-city { grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; padding: 16px; }\n'
+  + '  .stk-city-map, .stk-city-stat, .stk-city-pc { grid-column: 1; grid-row: auto; }\n'
+  + '  .stk-city-stat { order: 1; }\n'
+  + '  .stk-city-map { order: 2; min-height: 0; aspect-ratio: 4 / 3; }\n'
+  + '  .stk-city-pc { order: 3; }\n'
+  + '  .stk-city-num { font-size: 38px; }\n'
   + '  .stk-com-intro { margin: -8px auto 24px; font-size: 15px; }\n'
   + '  .stk-com-card { padding: 0 18px; border-radius: 14px; }\n'
   // Each deliverable: title and price on one line, what's included beneath.
@@ -287,6 +390,73 @@ function buildAudiencesSection() {
     + '    <p class="category-guide-sub">Reach renters and homeowners at the moments that matter in their move.</p>\n'
     + '    <div class="stk-aud-grid">' + STK_AUDIENCES.map(stkCardHtml).join('') + '</div>\n'
     + '  </div>\n'
+    + '</section>\n'
+    + buildCitiesSection();
+}
+
+function stkNum(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function stkCityPanel(c, i) {
+  const max = c.postcodes[0][1];
+  const rows = c.postcodes.map(([code, n]) => '<li>'
+    + '<span class="stk-pc-code">' + stkEscape(code) + '</span>'
+    + '<span class="stk-pc-bar"><i style="width:' + Math.round(n / max * 100) + '%"></i></span>'
+    + '<span class="stk-pc-n">' + stkNum(n) + '</span></li>').join('');
+  return ''
+    + '<div class="stk-city" id="stk-city-' + c.key + '" data-city="' + c.key + '" role="tabpanel" aria-labelledby="stk-tab-' + c.key + '"' + (i ? ' hidden' : '') + '>'
+    +   '<div class="stk-city-map"><img src="/signature-segments/' + c.map + '" alt="' + stkEscape(c.mapAlt) + '" loading="lazy">'
+    +     '<span class="stk-city-map-tag">Illustrative data</span></div>'
+    +   '<div class="stk-city-stat"><span class="stk-city-num">' + c.total + '</span>'
+    +     '<span class="stk-city-num-label">households in ' + stkEscape(c.name) + '</span>'
+    +     '<span class="stk-city-share">' + stkEscape(c.share) + '</span></div>'
+    +   '<div class="stk-city-pc"><div class="stk-city-pc-head"><span>Top postcodes</span><span>Households</span></div>'
+    +     '<ol' + (c.postcodes.length > STK_PC_VISIBLE ? ' class="is-more"' : '') + '>' + rows + '</ol></div>'
+    + '</div>';
+}
+
+// Plain ES5, inline: the toggle swaps panels and keeps the tab semantics.
+const STK_CITIES_JS = ''
+  + '<script>(function () {\n'
+  + '  var root = document.getElementById("stk-cities"); if (!root) return;\n'
+  + '  var tabs = root.querySelectorAll(".stk-seg button"), panels = root.querySelectorAll(".stk-city");\n'
+  + '  function show(city) {\n'
+  + '    for (var i = 0; i < tabs.length; i++) { var on = tabs[i].getAttribute("data-city") === city;\n'
+  + '      tabs[i].setAttribute("aria-selected", on ? "true" : "false"); tabs[i].tabIndex = on ? 0 : -1; }\n'
+  + '    for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-city") !== city;\n'
+  + '  }\n'
+  + '  for (var k = 0; k < tabs.length; k++) (function (b, idx) {\n'
+  + '    b.addEventListener("click", function () { show(b.getAttribute("data-city")); });\n'
+  + '    b.addEventListener("keydown", function (e) {\n'
+  + '      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;\n'
+  + '      var n = tabs[(idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];\n'
+  + '      n.focus(); show(n.getAttribute("data-city"));\n'
+  + '    });\n'
+  + '  })(tabs[k], k);\n'
+  + '  var lists = root.querySelectorAll(".stk-city-pc ol");\n'
+  + '  for (var m = 0; m < lists.length; m++) (function (ol) {\n'
+  + '    function edge() { ol.classList.toggle("is-more", ol.scrollTop + ol.clientHeight < ol.scrollHeight - 2); }\n'
+  + '    ol.addEventListener("scroll", edge); edge();\n'
+  + '  })(lists[m]);\n'
+  + '})();</script>\n';
+
+function buildCitiesSection() {
+  const defs = STK_CITY_DEF.map((d) => '<div class="stk-def"><span class="stk-def-icon">' + STK_ICONS[d.icon] + '</span>'
+    + '<div><span class="stk-def-label">' + stkEscape(d.label) + '</span><span class="stk-def-text">' + stkEscape(d.text) + '</span></div></div>').join('');
+  const tabs = STK_CITIES.map((c, i) => '<button type="button" role="tab" id="stk-tab-' + c.key + '" data-city="' + c.key + '"'
+    + ' aria-selected="' + (i ? 'false' : 'true') + '" aria-controls="stk-city-' + c.key + '"' + (i ? ' tabindex="-1"' : '') + '>'
+    + stkEscape(c.name) + '</button>').join('');
+  return ''
+    + '<section class="stk-cities" id="stk-cities">\n'
+    + '  <div class="stk-cities-inner">\n'
+    + '    <div class="stk-cities-head"><h2 class="stk-cities-title">Where this audience lives</h2>'
+    +      '<p class="stk-cities-sub">The same audience definition, cut two ways: London and Manchester.</p></div>\n'
+    + '    <div class="stk-cities-def">' + defs + '</div>\n'
+    + '    <div class="stk-cities-toggle"><div class="stk-seg" role="tablist" aria-label="City">' + tabs + '</div></div>\n'
+    + '    ' + STK_CITIES.map(stkCityPanel).join('\n    ') + '\n'
+    + '  </div>\n'
+    + STK_CITIES_JS
     + '</section>\n';
 }
 
