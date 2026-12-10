@@ -63,8 +63,9 @@ const STK_ICONS = {
   platform: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2.5 2 4-4"/></svg>',
   strategy: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
 };
-// Value = the earlier £39,500 plus £3,000 of platform access.
-const STK_TOTALS = { value: '£42,500', price: '£29,500', saving: '£13,000' };
+// Value is the sum of the priced deliverables (£15,000 + £24,000 + £3,000);
+// keep it in step with them. Saving = value - price.
+const STK_TOTALS = { value: '£42,000', price: '£29,500', saving: '£12,500' };
 // Offer terms, read as a timeline.
 const STK_OFFER_TERMS = [
   'Sign and pay up front by 18th December 2026',
