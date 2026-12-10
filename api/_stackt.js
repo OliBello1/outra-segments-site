@@ -33,39 +33,45 @@ const STK_CATS = {
 // ── Commercials copy ──
 const STK_INTRO = 'The intelligence layer, plus a direct mail and retargeting campaign from the end of January onwards, to unlock the next level of growth for Stackt.';
 // One row per deliverable: short title, what's included (one line each), price.
-// `null` = "Included". `icon` names entries in STK_ICONS; two stack vertically.
+// `null` = "Included". `icon` names an entry in STK_ICONS.
 const STK_DELIVERABLES = [
-  { title: 'HubSpot enrichment & integration', icon: ['hubspot'],
+  { title: 'HubSpot enrichment & integration', icon: 'hubspot',
     notes: ['Full enrichment of 40k HubSpot records',
       'Outra 360 customer analysis to identify exactly who the Stackt customer is at a household level',
       'Live enrichment via API, so every new HubSpot contact is enriched as it comes in',
       '£5k per month for 3 months'],
     price: '£15,000' },
-  { title: 'Direct mail', icon: ['mail'],
-    notes: ['20k mailers', 'Bespoke audiences for acquisition and CRM reactivation', 'Design support', 'Print and postage',
+  { title: 'Direct mail', icon: 'mail',
+    notes: ['20k mailers', 'Bespoke audiences for acquisition and CRM reactivation',
+      'Design support from Zap Post, combining creative and performance expertise', 'Print and postage',
       'Any additional mailers at a discounted £1 per DM'],
     price: '£24,000' },
-  { title: 'Outra platform access', icon: ['meta', 'google'],
+  { title: 'Outra platform access', icon: 'platform',
     notes: ['Meta and Google audiences', 'For both prospecting and retargeting',
       'Support setting up value-based bidding on Meta', '£999 per month for 3 months'],
     price: '£3,000' },
-  { title: 'Campaign strategy & performance', icon: ['strategy'],
+  { title: 'Campaign strategy & performance', icon: 'strategy',
     notes: ['Campaign strategy, audience selection and performance analysis',
       'Fortnightly check-ins with our Head of Performance and your account lead, to make sure you get the best out of Outra data'],
     price: null },
 ];
-// Brand marks from Simple Icons (CC0), in brand colour; the rest are line icons.
+// HubSpot's mark from Simple Icons (CC0), in brand colour; the rest are line icons.
 const STK_LINE = ' fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
 const STK_ICONS = {
   hubspot: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF7A59" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg>',
-  meta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>',
-  google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+  platform: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2.5 2 4-4"/></svg>',
   strategy: '<svg viewBox="0 0 24 24" aria-hidden="true"' + STK_LINE + '><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
 };
 // Value = the earlier £39,500 plus £3,000 of platform access.
 const STK_TOTALS = { value: '£42,500', price: '£29,500', saving: '£13,000' };
-const STK_OFFER_TERMS = ['Sign and pay up front by 18th December 2026','Outra can then ingest your data and set you up for success'];
+// Offer terms, read as a timeline.
+const STK_OFFER_TERMS = [
+  'Sign and pay up front by 18th December 2026',
+  'Outra aims to ingest your HubSpot data before Christmas',
+  'Working session before Christmas or in the first week back in January, to kick off a hyper-targeted strategy',
+  'Capture demand from the end of January onwards',
+];
 
 const STK_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 
@@ -115,14 +121,12 @@ const STK_CSS = ''
   + '.stk-com-incl svg { width: 14px; height: 14px; fill: none; stroke: #3DB39E; stroke-width: 2.2;'
   +   ' stroke-linecap: round; stroke-linejoin: round; }\n'
   // Logo/icon tile beside each deliverable title. Brand marks keep their own
-  // colour; line icons are muted ink. A pair (Meta, Google) stacks two tiles.
+  // colour; line icons are muted ink.
   + '.stk-com-title-in { display: flex; align-items: flex-start; gap: 12px; }\n'
   + '.stk-com-icon { flex: 0 0 34px; height: 34px; margin-top: -5px; display: flex; align-items: center; justify-content: center;'
   +   ' border-radius: 9px; background: rgba(20, 24, 60, 0.04); border: 1px solid rgba(20, 24, 60, 0.07);'
   +   ' color: rgba(20, 24, 60, 0.62); }\n'
   + '.stk-com-icon svg { width: 18px; height: 18px; }\n'
-  + '.stk-com-icon-stack { flex: 0 0 34px; display: flex; flex-direction: column; gap: 6px; margin-top: -5px; }\n'
-  + '.stk-com-icon-stack .stk-com-icon { flex: 0 0 34px; margin-top: 0; }\n'
   // Total value closes the itemised card as a plain sum of the deliverables.
   + '.stk-com-table tfoot td { padding: 20px 0; font-size: 16px; line-height: 1.45; vertical-align: middle;'
   +   ' border-top: 1px solid rgba(20, 24, 60, 0.16); }\n'
@@ -290,9 +294,8 @@ function stkPriceCell(price) {
     + (price === null ? '<span class="stk-com-incl">' + STK_CHECK + 'Included</span>' : stkEscape(price)) + '</td>';
 }
 
-function stkIconHtml(names) {
-  const tiles = names.map((n) => '<span class="stk-com-icon">' + STK_ICONS[n] + '</span>').join('');
-  return names.length > 1 ? '<span class="stk-com-icon-stack">' + tiles + '</span>' : tiles;
+function stkIconHtml(name) {
+  return '<span class="stk-com-icon">' + STK_ICONS[name] + '</span>';
 }
 
 // `cta` closes the section. id="stk-commercials" is where "Activate" lands.
