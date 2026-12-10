@@ -2080,10 +2080,11 @@ body {
 .map-container .leaflet-container {
   background: #0a0f2e !important;
 }
-/* CartoDB dark tiles — subtle brightness tweak only */
-.map-container .leaflet-tile-pane { filter: brightness(0.85) contrast(1.05); }
-.map-container .leaflet-control-zoom,
-.map-container .leaflet-control-attribution { display: none !important; }
+/* OSM tiles inverted to a dark basemap over the navy container */
+.map-container .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.9) contrast(0.9); opacity: 0.75; }
+.map-container .leaflet-control-zoom { display: none !important; }
+.map-container .leaflet-control-attribution { font-size: 9px; line-height: 1.4; padding: 0 4px; background: rgba(10, 15, 46, 0.7); color: rgba(255, 255, 255, 0.55); }
+.map-container .leaflet-control-attribution a { color: rgba(255, 255, 255, 0.7); }
 /* Canvas dots overlay */
 .map-dots-canvas {
   position: absolute;
@@ -6619,7 +6620,6 @@ renderCards();
       center: [city.lat, city.lng],
       zoom: ZOOM,
       zoomControl: false,
-      attributionControl: false,
       dragging: false,
       scrollWheelZoom: false,
       doubleClickZoom: false,
@@ -6627,9 +6627,12 @@ renderCards();
       boxZoom: false,
       keyboard: false
     });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    map.attributionControl.setPrefix(false);
+    // OpenStreetMap tiles, darkened by the .leaflet-tile-pane filter. (Carto's
+    // basemaps now serve a "KEY REQUIRED" placeholder.)
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      subdomains: 'abcd'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
     return map;
   }
