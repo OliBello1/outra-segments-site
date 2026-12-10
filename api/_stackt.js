@@ -88,21 +88,15 @@ const STK_CITY_DEF = [
 const STK_CITIES = [
   { key: 'london', name: 'London', total: '27,115', share: '0.1% of UK households',
     map: 'stackt-map-london.jpg', mapAlt: 'Greater London, shaded by where this audience lives',
-    // The deck's top 10 are the dashboard figures reduced by 15%; the rest
-    // below are reduced the same way. Positions 11-39 are contiguous; the
-    // dashboard rows between E15 and N3, and between TW9 and NW4, weren't supplied.
+    // Top 20. The deck's top 10 are the dashboard figures reduced by 15%;
+    // positions 11-20 are reduced the same way.
     postcodes: [['E14', 1147], ['SW11', 709], ['SE1', 609], ['E1', 563], ['N1', 526], ['CR0', 389], ['SW6', 388], ['W2', 372], ['SW19', 366], ['NW6', 361],
-      ['E16', 356], ['NW1', 351], ['N4', 340], ['SW18', 322], ['SW8', 319], ['N7', 306], ['NW3', 304], ['E3', 292], ['SE16', 275], ['SE10', 269],
-      ['E17', 259], ['W12', 257], ['SW15', 248], ['SE18', 243], ['E2', 241], ['W5', 229], ['N8', 223], ['SW17', 223], ['EC1V', 218], ['NW2', 218],
-      ['HA1', 216], ['NW9', 206], ['SW3', 203], ['W6', 198], ['W14', 196], ['W9', 195], ['SW16', 195], ['NW8', 194], ['E15', 193],
-      ['N3', 118], ['N15', 117], ['NW11', 117], ['N12', 116], ['SW10', 116], ['W13', 114], ['SE25', 113], ['TW1', 113], ['SW1P', 113], ['SE3', 111], ['SE11', 111], ['TW9', 111],
-      ['NW4', 108], ['SW1V', 105], ['W8', 105], ['E9', 104], ['UB7', 103], ['N6', 98], ['HA0', 98], ['TW7', 97], ['SM1', 97], ['NW5', 97], ['UB3', 95], ['HA8', 95]] },
+      ['E16', 356], ['NW1', 351], ['N4', 340], ['SW18', 322], ['SW8', 319], ['N7', 306], ['NW3', 304], ['E3', 292], ['SE16', 275], ['SE10', 269]] },
   { key: 'manchester', name: 'Manchester', total: '3,798', share: '0.01% of UK households',
     map: 'stackt-map-manchester.jpg', mapAlt: 'Greater Manchester, shaded by where this audience lives',
+    // Top 20, derived the same way as London's.
     postcodes: [['M3', 488], ['M15', 368], ['M4', 347], ['M1', 288], ['M5', 252], ['M20', 186], ['M50', 184], ['M16', 138], ['M6', 94], ['M14', 89],
-      // Positions 11-32: the supplied figures reduced by 15%, rounded.
-      ['BL1', 82], ['M33', 65], ['M30', 53], ['M7', 52], ['M21', 48], ['SK1', 40], ['SK9', 39], ['BL9', 33], ['M8', 31], ['M26', 29],
-      ['M27', 26], ['M25', 23], ['BL3', 22], ['OL6', 22], ['M32', 22], ['M19', 22], ['SK4', 22], ['BL5', 21], ['SK11', 20], ['M40', 20], ['M9', 20], ['M17', 19]] },
+      ['BL1', 82], ['M33', 65], ['M30', 53], ['M7', 52], ['M21', 48], ['SK1', 40], ['SK9', 39], ['BL9', 33], ['M8', 31], ['M26', 29]] },
 ];
 // Rows visible before the postcode list scrolls.
 const STK_PC_VISIBLE = 10;
@@ -411,7 +405,7 @@ function stkCityPanel(c, i) {
     +   '<div class="stk-city-stat"><span class="stk-city-num">' + c.total + '</span>'
     +     '<span class="stk-city-num-label">households in ' + stkEscape(c.name) + '</span>'
     +     '<span class="stk-city-share">' + stkEscape(c.share) + '</span></div>'
-    +   '<div class="stk-city-pc"><div class="stk-city-pc-head"><span>Top postcodes</span><span>Households</span></div>'
+    +   '<div class="stk-city-pc"><div class="stk-city-pc-head"><span>Top ' + c.postcodes.length + ' postcodes</span><span>Households</span></div>'
     +     '<ol' + (c.postcodes.length > STK_PC_VISIBLE ? ' class="is-more"' : '') + '>' + rows + '</ol></div>'
     + '</div>';
 }
